@@ -43,7 +43,7 @@ public class TickManager : MonoBehaviour
     private int Index { 
         get { return index; }
         set {
-            index = value;
+             index = value;
             _DurationTicks = tickReader.ticks[index % tickReader.ticks.Length];
         }
     }
@@ -54,7 +54,7 @@ public class TickManager : MonoBehaviour
     }
     private void Start()
     {
-        
+        _DurationTicks = tickReader.ticks[1];
     }
     private void Update()
     {

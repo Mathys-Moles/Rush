@@ -48,7 +48,7 @@ public class TickTrackReader : MonoBehaviour
         }
 
         ticks = new float[_TickTimes.Count + 1];
-        ticks[0] = _TickTimes[0];
+        ticks[0] = _TickTimes[0] - 0.08f;
         for (int i = 1; i < _TickTimes.Count; i++)
         {
             float lDelta = _TickTimes[i] - _TickTimes[i - 1];
