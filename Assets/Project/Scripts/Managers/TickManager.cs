@@ -5,21 +5,21 @@ using UnityEngine;
 public class TickManager : MonoBehaviour
 {
     #region Singelton
-    private static TickManager Instance;
+    private static TickManager _Instance;
     public static TickManager GetInstance()
     {
-        if (Instance == null)
+        if (_Instance == null)
         {
           GameObject lObject = new GameObject(nameof(TickManager));
           lObject.AddComponent<TickManager>();
         }
-        return Instance;
+        return _Instance;
     }
     private void SetInstance()
     {
-        if(Instance == null)
+        if(_Instance == null)
         {
-            Instance = this;
+            _Instance = this;
             return;
         }
         else
@@ -29,24 +29,15 @@ public class TickManager : MonoBehaviour
         }
     }
     #endregion
-    [SerializeField] TickTrackReader tickReader;
-
     private float _ElapsedTime = 0f;
     [SerializeField] private float _DurationTicks = 1f;
     [SerializeField] private float _DurationBetweenTicks = 0f;
     private float _Ratio;
 
-    public Action DoTick;
-    public Action<float> DoTickRatio;
+    public event Action DoTick;
+    public event Action<float> DoTickRatio;
 
     private int index;
-    private int Index { 
-        get { return index; }
-        set {
-             index = value;
-            _DurationTicks = tickReader.ticks[index % tickReader.ticks.Length];
-        }
-    }
 
     private void Awake()
     {
@@ -54,7 +45,6 @@ public class TickManager : MonoBehaviour
     }
     private void Start()
     {
-        _DurationTicks = tickReader.ticks[1];
     }
     private void Update()
     {
@@ -64,10 +54,9 @@ public class TickManager : MonoBehaviour
     private void Tick()
     {
         _ElapsedTime += Time.deltaTime;
-        if(_DurationTicks < _ElapsedTime)
+        if(_DurationTicks + _DurationBetweenTicks < _ElapsedTime)
         {
             _ElapsedTime = 0f;
-            Index++;
             DoTick?.Invoke();
         }
         _Ratio = Mathf.Clamp(_ElapsedTime / _DurationTicks,0f,1f);
