@@ -31,16 +31,26 @@ public class Cube : MonoBehaviour
     {
         if (Physics.Raycast(transform.position, Vector3.down, out _Hit, _RayDistance))
         {
+            if(_Hit.collider.gameObject.CompareTag("ActionTile"))
+            {
+                ActionTile actionTile = _Hit.collider.gameObject.GetComponent<ActionTile>();
+                if (actionTile != null)
+                {
+                    actionTile.SetAction(this);
+                    SetMove();
+                    return;
+                }
+            }
             if (Physics.Raycast(transform.position, transform.forward, out _Hit, _RayDistance))
             {
                 transform.rotation = transform.rotation * Quaternion.AngleAxis(90f, Vector3.up);
                 SetRotate();
             }
-            else SetWalk();
+            else SetDirection(transform.forward);
         }
         else
         {
-            SetFall();
+            SetDirection(Vector3.down);
         }
     }
     
@@ -49,14 +59,15 @@ public class Cube : MonoBehaviour
         _FromPosition = transform.position;
         _ToPosition = _FromPosition + _Direction;
     }
-    private void SetWalk()
+    public void SetDirectionRotation(Vector3 pDirection)
     {
-        _Direction = transform.forward;
+        _Direction = pDirection;
+        transform.rotation = Quaternion.LookRotation(_Direction);
         SetMove();
     }
-    private void SetFall()
+    public void SetDirection(Vector3 pDirection)
     {
-        _Direction = Vector3.down;
+        _Direction = pDirection;
         SetMove();
     }
     private void SetRotate()
