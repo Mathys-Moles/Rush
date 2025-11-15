@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using UnityEngine;
 
-public class TickManager : MonoBehaviour
+public class TickManager : Playable
 {
     #region Singelton
     private static TickManager _Instance;
@@ -37,18 +37,15 @@ public class TickManager : MonoBehaviour
     public event Action DoTick;
     public event Action<float> DoTickRatio;
 
-    private int index;
 
     private void Awake()
     {
         SetInstance();
     }
-    private void Start()
-    {
-    }
+   
     private void Update()
     {
-        Tick();
+       if(m_Run) Tick();
     }
 
     private void Tick()
@@ -61,5 +58,11 @@ public class TickManager : MonoBehaviour
         }
         _Ratio = Mathf.Clamp(_ElapsedTime / _DurationTicks,0f,1f);
         DoTickRatio?.Invoke(_Ratio);
+    }
+
+    public void Reset()
+    {
+        _ElapsedTime = 0f;
+        Debug.Log(nameof(TickManager) + " " + _ElapsedTime);
     }
 }
