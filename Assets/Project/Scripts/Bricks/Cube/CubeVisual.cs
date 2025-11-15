@@ -20,7 +20,8 @@ public class CubeVisual : Cube
     private List<LinkAnimation> _Animations = new List<LinkAnimation>() { new LinkAnimation { anim = AnimationType.None, position = Vector3.zero } };
     private int _AnimationIndex = 0;
     private AnimationCube _CurrentAnimation;
-    ///POS
+    //POS
+    public Vector3 FromPosition { get; private set; }
     public Quaternion FromRotation { get; private set; }
     public Quaternion ToRotation { get; private set; }
     private delegate void AnimationDel(float pTime);
