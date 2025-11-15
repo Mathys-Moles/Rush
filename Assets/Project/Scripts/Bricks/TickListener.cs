@@ -5,21 +5,26 @@ public class TickListener : MonoBehaviour
 {
     [SerializeField] private bool _AutoStart;
     private TickManager _TickManager;
+    public bool IsConnected { get; private set; }
     protected virtual void Start() => Init();
     protected virtual void OnDestroy() => DisconnectOfTick();
 
     protected virtual void Init()
     {
         _TickManager = TickManager.GetInstance();
-        if(_AutoStart) ConectToTick();
+        if (_AutoStart) ConnectToTick();
     }
-    protected void ConectToTick()
+    protected void ConnectToTick()
     {
+        if (IsConnected) return;
+        IsConnected = true;
         _TickManager.DoTick += HandleTick;
         _TickManager.DoTickRatio += HandleTickRatio;
     }
     protected void DisconnectOfTick()
     {
+        if (!IsConnected) return;
+        IsConnected = false;
         _TickManager.DoTick -= HandleTick;
         _TickManager.DoTickRatio -= HandleTickRatio;
     }

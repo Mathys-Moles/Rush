@@ -4,6 +4,7 @@ using UnityEngine;
 public class CubePredictor : MonoBehaviour
 {
     //REF
+    [SerializeField] private int _TickForActivetVisual;
     [SerializeField] private LayerMask _GroundTag;
     public Team Team { get; private set; } = Team.blue;
     private CubeVisual _VisualCube;
@@ -16,100 +17,83 @@ public class CubePredictor : MonoBehaviour
     [SerializeField] private float _RayDistance;
 
     private bool _Run = true;
+
     private void Start()
     {
-        PositionSet();
+        SetLocalDirection(Vector3.zero);
         AddAnimation(AnimationType.Spawn);
     }
-  
+
+
     private void Update()
     {
-        transform.position = _ToPosition;
-
+         PositionSet();
+         SetBehavior();
+    }
+    private void SetBehavior()
+    {
         if (!_Run)
         {
             _Run = true;
-            SetDirection(Vector3.zero);
+            SetLocalDirection(Vector3.zero);
             AddAnimation(AnimationType.None);
             return;
         }
-        if (Physics.Raycast(transform.position, Vector3.down, out _Hit, _RayDistance, _GroundTag))
+        if (Physics.Raycast(transform.position, Vector3.down, out _Hit, _RayDistance, _GroundTag)) //Get if it's on ground
         {
-            if (_Hit.collider.gameObject.CompareTag("ActionTile"))
+            if (!SetActionTileBehavior()) //Get if it's on ActionTile
             {
-                ActionTile actionTile = _Hit.collider.gameObject.GetComponent<ActionTile>();
-                if (actionTile != null)
+                if (Physics.Raycast(transform.position, transform.forward, out _Hit, _RayDistance, _GroundTag)) //Get if it's in front of a wall
                 {
-                    actionTile.SetAction(this);
-                    PositionSet();
-                    AddAnimation(actionTile.animationType);
-                    return;
+                    _Run = false;
+                    SetRotate();
+                    AddAnimation(AnimationType.Collide);
+                }
+                else
+                {
+                    SetGlobalDirection(transform.forward);
+                    AddAnimation(AnimationType.Walk);
                 }
             }
-            if (Physics.Raycast(transform.position, transform.forward, out _Hit, _RayDistance, _GroundTag))
-            {
-                _Run = false;
-                SetRotate();
-                AddAnimation(AnimationType.Collide);
-            }
-            else
-            {
-                SetDirectionRotation(transform.forward);
-                AddAnimation(AnimationType.Walk);
-            }
         }
         else
         {
-            SetDirection(Vector3.down);
+            SetLocalDirection(Vector3.down);
             AddAnimation(AnimationType.OnFall, AnimationType.StartFall);
         }
-    }
-    private void OnDestroy()
-    {
         _VisualCube.SetActive(true);
     }
-    public void SetNormalBehavior()
+    private bool SetActionTileBehavior()
     {
-        if (Physics.Raycast(transform.position, Vector3.down, out _Hit, _RayDistance, _GroundTag))
+        if (_Hit.collider.gameObject.TryGetComponent(out ActionTile lActionTile))
         {
-
-            if (Physics.Raycast(transform.position, transform.forward, out _Hit, _RayDistance, _GroundTag))
-            {
-                SetRotate();
-                _VisualCube.AddAnimation(AnimationType.Collide, _ToPosition);
-            }
-            else
-            {
-                SetDirectionRotation(transform.forward);
-                _VisualCube.AddAnimation(AnimationType.Walk, _ToPosition);
-            }
+            if(!lActionTile.SetAction(this)) return false;
+            PositionCalcul();
+            AddAnimation(lActionTile.animationType);
+            return true;
         }
-        else
-        {
-            SetDirection(Vector3.down);
-            _VisualCube.AddAnimation(AnimationType.OnFall, _ToPosition);
-        }
+        return false;
     }
-
-    private void PositionSet() => _ToPosition = transform.position + _Direction;
-    public void SetDirectionRotation(Vector3 pDirection)
+    private void PositionCalcul() => _ToPosition = transform.position + _Direction;
+    private void PositionSet() => transform.position = _ToPosition;
+    public void SetGlobalDirection(Vector3 pDirection)
     {
         _Direction = pDirection;
         transform.rotation = Quaternion.LookRotation(_Direction);
-        PositionSet();
+        PositionCalcul();
     }
-    public void SetDirection(Vector3 pDirection)
+    public void SetLocalDirection(Vector3 pDirection)
     {
         _Direction = pDirection;
-        PositionSet();
+        PositionCalcul();
     }
-    public void SetRotate()
+    public void SetRotate(float pAngle = 90f)
     {
-        transform.rotation = transform.rotation * Quaternion.AngleAxis(90f, Vector3.up);
+        transform.rotation = transform.rotation * Quaternion.AngleAxis(pAngle, Vector3.up);
         _Direction = Vector3.zero;
-        PositionSet();
+        PositionCalcul();
     }
-    
+
     private void AddAnimation(AnimationType pType) => _VisualCube.AddAnimation(pType, _ToPosition);
     private void AddAnimation(AnimationType pNewType, AnimationType pLastType)
     {
@@ -119,10 +103,14 @@ public class CubePredictor : MonoBehaviour
     public static CubePredictor Create(Vector3 pPos, Vector3 pDir, Team pTeam, CubePredictor pPrefab = null)
     {
         if (pPrefab == null) pPrefab = PathManager.GetInstance().cubePredictorPrefab;
-        if (pPrefab == null) return null;
+        if (pPrefab == null)
+        {
+            Debug.LogError($"Missing CubePredictor prefab reference. " +$"Set '{nameof(PathManager.cubePredictorPrefab)}' in PathManager or pass a prefab to Create().",PathManager.GetInstance());
+            return null;
+        }
         CubePredictor lCube = Instantiate(pPrefab, PathManager.GetInstance().cubeContainer);
         lCube.transform.position = pPos;
-        lCube.SetDirectionRotation(pDir);
+        lCube.SetGlobalDirection(pDir);
         lCube.Team = pTeam;
         lCube._VisualCube = CubeVisual.Create(pPos, pTeam);
         return lCube;

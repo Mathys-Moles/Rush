@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public abstract class ActionTile : MonoBehaviour
@@ -6,7 +7,7 @@ public abstract class ActionTile : MonoBehaviour
 
     protected Transform m_IgnoreCube { get; private set; }
     protected TickManager m_TickManager;
-
+    private Action _Action;
     protected virtual void Awake(){gameObject.tag = "ActionTile";}
 
     protected virtual void Start()
@@ -15,11 +16,7 @@ public abstract class ActionTile : MonoBehaviour
     }
     public virtual bool SetAction(CubePredictor pCube)
     {
-        if(pCube.transform == m_IgnoreCube)
-        {
-            pCube.SetNormalBehavior();
-            return false;
-        }
+        if(pCube.transform == m_IgnoreCube) return false;
         IgnoreCube(pCube.transform);
         return true;    
     }
@@ -27,14 +24,18 @@ public abstract class ActionTile : MonoBehaviour
     public void IgnoreCube(Transform pCube)
     {
         m_IgnoreCube = pCube;
-        m_TickManager.DoTick += OnTick;
+        _Action += OnTick;
+    }
+    private void Update()
+    {
+        _Action?.Invoke();
     }
     protected virtual void OnTick()
     {
 
         if (m_IgnoreCube == null || m_IgnoreCube.position != transform.parent.position)
         {
-            m_TickManager.DoTick -= OnTick;
+            _Action -= OnTick;
             m_IgnoreCube = null;
         }
     }

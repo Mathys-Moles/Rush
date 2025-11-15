@@ -9,7 +9,6 @@ public class Stopper : ActionTile
     {
         if (pCube.transform == m_IgnoreCube)
         {
-            pCube.SetNormalBehavior();
             return false;
         }
         
@@ -18,10 +17,9 @@ public class Stopper : ActionTile
         {
             _Count = 0;
             IgnoreCube(pCube.transform);
-            pCube.SetNormalBehavior();
-            return true;
+            return false;
         }
-        pCube.SetDirection(Vector3.zero);
-        return false;
+        pCube.SetLocalDirection(Vector3.zero);
+        return true;
     }
 }

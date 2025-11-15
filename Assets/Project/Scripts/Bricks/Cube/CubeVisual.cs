@@ -5,7 +5,7 @@ using System.Security.Cryptography;
 using UnityEngine;
 public enum AnimationType {/*clasique*/ None, Walk, Collide, StartFall, OnFall, Win,/*interaction*/ Teleport, Arrow, Conveyor, Spawn, Stopper, Taregt, TurnStile }
 
-public class CubeVisual : Cube
+public class CubeVisual : TickListener
 {
     public static CubeVisual Instance;
     private PathManager _PathManager;
@@ -20,8 +20,11 @@ public class CubeVisual : Cube
     private List<LinkAnimation> _Animations = new List<LinkAnimation>() { new LinkAnimation { anim = AnimationType.None, position = Vector3.zero } };
     private int _AnimationIndex = 0;
     private AnimationCube _CurrentAnimation;
-    //POS
+    //POSITION
     public Vector3 FromPosition { get; private set; }
+    public Vector3 ToPosition { get; protected set; }
+    public Vector3 Direction { get; protected set; } = Vector3.zero;
+    //ROTATION
     public Quaternion FromRotation { get; private set; }
     public Quaternion ToRotation { get; private set; }
     private delegate void AnimationDel(float pTime);
@@ -40,7 +43,7 @@ public class CubeVisual : Cube
     {
         if (pState)
         {
-           ConectToTick();
+           ConnectToTick();
         }
         else
         {
