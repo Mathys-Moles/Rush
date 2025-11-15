@@ -1,0 +1,57 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PathManager : MonoBehaviour
+{
+    #region Singleton
+    private static PathManager _Instance;
+    public static PathManager GetInstance()
+    {
+        if (_Instance == null)
+        {
+            GameObject lObject = new GameObject(nameof(PathManager));
+            lObject.AddComponent<PathManager>();
+        }
+        return _Instance;
+    }
+    private void SetInstance()
+    {
+        if (_Instance == null)
+        {
+            _Instance = this;
+            return;
+        }
+        else
+        {
+            Debug.Log($"an instance of {nameof(PathManager)} already exists");
+            Destroy(this);
+        }
+    }
+    #endregion
+    [SerializeField] public CubePredictor cubePredictorPrefab;
+    [SerializeField] public CubeVisual cubeVisualPrefab;
+    [SerializeField] public Transform cubeContainer;
+
+    private Dictionary<AnimationType, AnimationCube> _AnimationDico;
+    private void Awake()
+    {
+        SetInstance();
+        InitAnimationDico();
+    }
+    private void InitAnimationDico()
+    {
+        _AnimationDico = new Dictionary<AnimationType, AnimationCube>();
+        foreach (AnimationCube lA in Resources.LoadAll<AnimationCube>("Animation"))
+        {
+            _AnimationDico.Add(lA.type, lA);
+            Debug.Log(lA.type.ToString());
+        }
+    }
+    public AnimationCube GetAnimation(AnimationType pType)
+    {
+        if (_AnimationDico == null) InitAnimationDico();
+        if (_AnimationDico.ContainsKey(pType)) return _AnimationDico[pType];
+        return _AnimationDico[AnimationType.Walk];
+    }
+}
