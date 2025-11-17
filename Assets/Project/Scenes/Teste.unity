@@ -2750,40 +2750,31 @@ MonoBehaviour:
       inWeight: 0.16454105
       outWeight: 1
     - serializedVersion: 3
-      time: 0.70194286
-      value: 1.2301261
-      inSlope: 14.930651
-      outSlope: 5.502624
+      time: 0.63234645
+      value: 1.7345697
+      inSlope: 8.774083
+      outSlope: 3.1197135
       tangentMode: 1
       weightedMode: 0
-      inWeight: 0.07780589
-      outWeight: 0.12986498
+      inWeight: 0.05932259
+      outWeight: 0.36103478
     - serializedVersion: 3
-      time: 0.856838
-      value: 1.1731464
-      inSlope: -0.9816078
-      outSlope: -1.1197151
+      time: 0.89517576
+      value: 1.5146986
+      inSlope: 2.1371727
+      outSlope: 12.431273
       tangentMode: 1
       weightedMode: 0
-      inWeight: 0.36904636
-      outWeight: 0.5499589
+      inWeight: 0.35093877
+      outWeight: 0.19341739
     - serializedVersion: 3
-      time: 0.8960889
-      value: 1.1498308
-      inSlope: 0.81162024
-      outSlope: 1.2935736
-      tangentMode: 1
-      weightedMode: 0
-      inWeight: 0.42054754
-      outWeight: 0.486393
-    - serializedVersion: 3
-      time: 0.98609924
-      value: 1.1348046
-      inSlope: 0
+      time: 0.994138
+      value: 1.4949894
+      inSlope: -6.2143183
       outSlope: 0
       tangentMode: 1
       weightedMode: 0
-      inWeight: 0
+      inWeight: 0.3881014
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2

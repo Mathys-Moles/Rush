@@ -1,25 +1,19 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Security.Cryptography;
+using Unity.VisualScripting;
 using UnityEngine;
-public enum AnimationType {/*clasique*/ None, Walk, Collide, StartFall, OnFall, Win,/*interaction*/ Teleport, Arrow, Conveyor, Spawn, Stopper, Taregt, TurnStile }
+public enum AnimationType {/*classic*/ None, Walk, Collide, Fall, Win,/*interaction*/ Teleport, Arrow, Conveyor, Spawn, Stopper, Taregt, TurnStile }
 
 public class CubeVisual : TickListener
 {
-    public static CubeVisual Instance;
-    private PathManager _PathManager;
-    private struct LinkAnimation
+    private struct AnimationLink
     {
         public AnimationType anim;
         public Vector3 position;
     }
-    [SerializeField] public float cubeSize = 1; 
+    //PARAMETER
+    [SerializeField] public float cubeSize = 1;
     [SerializeField] public float cubeScaleOffset = 0.42f;
-
-    private List<LinkAnimation> _Animations = new List<LinkAnimation>() { new LinkAnimation { anim = AnimationType.None, position = Vector3.zero } };
-    private int _AnimationIndex = 0;
-    private AnimationCube _CurrentAnimation;
     //POSITION
     public Vector3 FromPosition { get; private set; }
     public Vector3 ToPosition { get; protected set; }
@@ -27,13 +21,15 @@ public class CubeVisual : TickListener
     //ROTATION
     public Quaternion FromRotation { get; private set; }
     public Quaternion ToRotation { get; private set; }
-    private delegate void AnimationDel(float pTime);
-    private event AnimationDel _Action;
+    //REFERENCE
+    private PathManager _PathManager;
+    //ANIMATION
+    private List<AnimationLink> _Animations = new List<AnimationLink>() { new AnimationLink { anim = AnimationType.None, position = Vector3.zero } };
+    private AnimationCube _CurrentAnimation;
+    private int _AnimationIndex = 0;
 
-    public void Awake()
-    {
-        Instance = this;
-    }
+    private event Action<CubeVisual,float> _AnimationProcess;
+
     protected override void Init()
     {
         base.Init();
@@ -41,47 +37,37 @@ public class CubeVisual : TickListener
     }
     public void SetActive(bool pState)
     {
-        if (pState)
-        {
-           ConnectToTick();
-        }
-        else
-        {
-            DisconnectOfTick();
-        }
+        if (pState) ConnectToTick();
+        else DisconnectOfTick();
     }
-
-
-    protected override void OnTick()
-    {
-        base.OnTick();
-        AnimationSelect();
-    }
-    protected override void OnTickRatio(float pTime)
-    {
-        _Action?.Invoke(pTime);
-    }
+    protected override void OnTick() => AnimationSelect();
+    protected override void OnTickRatio(float pTime) => _AnimationProcess?.Invoke(this, pTime);
+   int count =0;
     private void AnimationSelect()
     {
-
         _AnimationIndex++;
-        LinkAnimation lCurrent = _Animations[_AnimationIndex];
-        _CurrentAnimation = _PathManager.GetAnimation(lCurrent.anim);
-         PositionSet(lCurrent.position);
-        _Action = ReadAnimation;
+        AnimationLink lNext = _Animations[_AnimationIndex + 1];
+        if (_CurrentAnimation == null || !_CurrentAnimation.SetAction(lNext.anim, ref _AnimationProcess))
+        {
+            count = 0;
+            _CurrentAnimation = _PathManager.GetAnimation(lNext.anim);
+            _CurrentAnimation.Init();
+            _CurrentAnimation.SetAction(lNext.anim, ref _AnimationProcess);
+        }
+        CalculPosition(lNext.position);
     }
-    private void ReadAnimation(float pTime) => _CurrentAnimation.GetAtions()[0].Invoke(this, pTime);
   
-    public void AddAnimation(AnimationType pAnimation, Vector3 pDirection) => _Animations.Add(new LinkAnimation { anim = pAnimation, position = pDirection });
-    public void ChangeLast(AnimationType pAnimation)
+    public void AddAnimation(AnimationType pAnimation, Vector3 pDirection) => _Animations.Add(new AnimationLink { anim = pAnimation, position = pDirection });
+    public void ChangeLast(params AnimationType[] pAnimation)
     {
-        LinkAnimation lLast = _Animations[_Animations.Count - 1];
-        lLast.anim = pAnimation;
-        _Animations[_Animations.Count - 1] = lLast;
+        for (int i = 1; i < pAnimation.Length + 1; i++)
+        {
+            AnimationLink lLast = _Animations[_Animations.Count - i];
+            lLast.anim = pAnimation[i - 1];
+            _Animations[_Animations.Count - i] = lLast;
+        }
     }
-
-
-    private void PositionSet(Vector3 pToPosition)
+    private void CalculPosition(Vector3 pToPosition)
     {
         FromPosition = transform.position;
         ToPosition = pToPosition;
@@ -91,7 +77,11 @@ public class CubeVisual : TickListener
     public static CubeVisual Create(Vector3 pPos, Team pTeam, CubeVisual pPrefab = null)
     {
         if (pPrefab == null) pPrefab = PathManager.GetInstance().cubeVisualPrefab;
-        if (pPrefab == null) return null;
+        if (pPrefab == null)
+        {
+            Debug.LogError($"Missing {nameof(CubeVisual)} prefab reference. " + $"Set '{nameof(PathManager.cubeVisualPrefab)}' in {nameof(PathManager)} or pass a prefab to Create().", PathManager.GetInstance());
+            return null;
+        }
         CubeVisual lCube = Instantiate(pPrefab, PathManager.GetInstance().cubeContainer);
         lCube.transform.position = pPos;
         lCube.GetComponentInChildren<Renderer>().material.color = ColorTeam.GetTeamColor(pTeam);

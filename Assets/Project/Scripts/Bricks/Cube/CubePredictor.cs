@@ -1,5 +1,5 @@
-using System;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class CubePredictor : MonoBehaviour
 {
@@ -59,7 +59,9 @@ public class CubePredictor : MonoBehaviour
         else
         {
             SetLocalDirection(Vector3.down);
-            AddAnimation(AnimationType.OnFall, AnimationType.StartFall);
+            _VisualCube.ChangeLast(AnimationType.Fall, AnimationType.Fall);
+            _VisualCube.AddAnimation(AnimationType.Fall, _ToPosition);
+            //AddAnimation(AnimationType.Fall, AnimationType.Fall);
         }
         _VisualCube.SetActive(true);
     }

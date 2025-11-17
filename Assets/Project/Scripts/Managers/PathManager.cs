@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -45,13 +44,17 @@ public class PathManager : MonoBehaviour
         foreach (AnimationCube lA in Resources.LoadAll<AnimationCube>("Animation"))
         {
             _AnimationDico.Add(lA.type, lA);
-            Debug.Log(lA.type.ToString());
         }
     }
     public AnimationCube GetAnimation(AnimationType pType)
     {
         if (_AnimationDico == null) InitAnimationDico();
-        if (_AnimationDico.ContainsKey(pType)) return _AnimationDico[pType];
+        if (_AnimationDico.ContainsKey(pType))
+        {
+            _AnimationDico[pType].Init();
+            return _AnimationDico[pType];
+        }
+        _AnimationDico[AnimationType.Walk].Init();
         return _AnimationDico[AnimationType.Walk];
     }
 }
