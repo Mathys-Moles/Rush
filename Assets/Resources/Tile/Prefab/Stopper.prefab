@@ -122,7 +122,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animationType: 9
-  _StopTime: 2
+  _StopTime: 1
 --- !u!1 &5617427043576013773
 GameObject:
   m_ObjectHideFlags: 0

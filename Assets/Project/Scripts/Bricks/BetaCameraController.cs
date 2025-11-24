@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class CameraController : MonoBehaviour
+public class BetaCameraController : MonoBehaviour
 {
 
     [SerializeField]
@@ -47,9 +47,9 @@ public class CameraController : MonoBehaviour
     }
     private void OnUserUse()
     {
-        HandleMouseOrbit();
-        HandleMouseZoom();
-        HandleSelectBlock();
+        HandleMouseOrbit(); //
+        HandleMouseZoom();  //---
+        HandleSelectBlock(); //~~
     }
 
     private ISelectable _CurrentSelected;

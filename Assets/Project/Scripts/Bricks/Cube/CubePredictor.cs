@@ -76,6 +76,7 @@ public class CubePredictor : MonoBehaviour
         }
         return false;
     }
+
     private void PositionCalcul() => _ToPosition = transform.position + _Direction;
     private void PositionSet() => transform.position = _ToPosition;
     public void SetGlobalDirection(Vector3 pDirection)

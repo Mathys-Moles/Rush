@@ -1,8 +1,7 @@
 using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
-public enum AnimationType {/*classic*/ None, Walk, Collide, Fall, Win,/*interaction*/ Teleport, Arrow, Conveyor, Spawn, Stopper, Taregt, TurnStile }
+public enum AnimationType {/*classic*/ None, Walk, Collide, Fall, Win , Lose,/*interaction*/ Teleport, Arrow, Conveyor, Spawn, Stopper, Taregt, TurnStile }
 
 public class CubeVisual : TickListener
 {
@@ -30,6 +29,7 @@ public class CubeVisual : TickListener
 
     private event Action<CubeVisual,float> _AnimationProcess;
 
+    public static Action OnWin;
     protected override void Init()
     {
         base.Init();
@@ -47,16 +47,29 @@ public class CubeVisual : TickListener
     {
         _AnimationIndex++;
         AnimationLink lNext = _Animations[_AnimationIndex + 1];
-        if (_CurrentAnimation == null || !_CurrentAnimation.SetAction(lNext.anim, ref _AnimationProcess))
+        if (lNext.anim == AnimationType.Win) Win();
+        else if (lNext.anim == AnimationType.Lose) Lose();
+
+
+     
+        if (_CurrentAnimation == null || !_CurrentAnimation.SetAction(_Animations[_AnimationIndex + 1].anim, ref _AnimationProcess))
         {
             count = 0;
             _CurrentAnimation = _PathManager.GetAnimation(lNext.anim);
             _CurrentAnimation.Init();
             _CurrentAnimation.SetAction(lNext.anim, ref _AnimationProcess);
         }
+        if(_AnimationProcess == null)
+        {
+            _CurrentAnimation = _PathManager.GetAnimation(AnimationType.Walk);
+            _CurrentAnimation.Init();
+            _CurrentAnimation.SetAction(AnimationType.Walk, ref _AnimationProcess);
+        }
         CalculPosition(lNext.position);
     }
-  
+
+    
+
     public void AddAnimation(AnimationType pAnimation, Vector3 pDirection) => _Animations.Add(new AnimationLink { anim = pAnimation, position = pDirection });
     public void ChangeLast(params AnimationType[] pAnimation)
     {
@@ -86,5 +99,15 @@ public class CubeVisual : TickListener
         lCube.transform.position = pPos;
         lCube.GetComponentInChildren<Renderer>().material.color = ColorTeam.GetTeamColor(pTeam);
         return lCube;
+    }
+
+    private void Win()
+    {
+        OnWin?.Invoke();
+        Destroy(gameObject);
+    }
+    private void Lose()
+    {
+        Destroy(gameObject);
     }
 }

@@ -49,7 +49,7 @@ public abstract class AnimationCube : ScriptableObject
             }
             Debug.Log("Exit becos Change " + type.ToString());
             Init();
-            pAction = BeforeAnimation;
+            pAction = null;
             return false;
         }
         if (m_Count == 2)
@@ -63,14 +63,13 @@ public abstract class AnimationCube : ScriptableObject
             if (IsPhaseActive(m_Count))
             {
                 pAction = _Phases[m_Count];
-                Debug.Log("sucess " + m_Count);
                 m_Count++;
                 return true; // ici
             }
-            Debug.Log("faild " + m_Count);
             m_Count++;
         }
         Init();
+        pAction = null;
         return false;
     }
     public virtual void Init()

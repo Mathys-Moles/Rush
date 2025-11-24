@@ -30,7 +30,9 @@ public class PathManager : MonoBehaviour
     #endregion
     [SerializeField] public CubePredictor cubePredictorPrefab;
     [SerializeField] public CubeVisual cubeVisualPrefab;
+    [SerializeField] public TileUi tileUiPrefab;
     [SerializeField] public Transform cubeContainer;
+    [SerializeField] public RectTransform UiTileContainer; 
 
     private Dictionary<AnimationType, AnimationCube> _AnimationDico;
     private void Awake()
@@ -56,5 +58,26 @@ public class PathManager : MonoBehaviour
         }
         _AnimationDico[AnimationType.Walk].Init();
         return _AnimationDico[AnimationType.Walk];
+    }
+    public void ResetCube()
+    {
+        foreach (Transform child in cubeContainer)
+        {
+            Destroy(child.gameObject);
+            Debug.Log(child.gameObject);
+        }
+      
+        Debug.Log("reste");
+
+    }
+    public void ResetUi()
+    {
+        
+        foreach (Transform child in UiTileContainer)
+        {
+            Destroy(child.gameObject);
+        }
+        Debug.Log("reste");
+
     }
 }

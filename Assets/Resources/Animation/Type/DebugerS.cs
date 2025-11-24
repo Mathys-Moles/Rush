@@ -1,27 +1,17 @@
+using System;
 using UnityEngine;
-[CreateAssetMenu(fileName = "DebugerS", menuName = "Scriptable Objects/DebugerS")]
+using UnityEngine.UIElements;
 
-public class DebugerS : AnimationCube
+public class DebugerS : MonoBehaviour
 {
-    protected override void BeforeAnimation(CubeVisual pCube, float pTime)
+    Quaternion init;
+    public void Init(float pTime, float pAngle) => init = transform.rotation;
+    public void RotateRight(float pTime,float pAngle)
     {
-        Debug.Log("Before "+_Before);
-        _Before = true;
+        transform.rotation = Quaternion.AngleAxis(pAngle * pTime,transform.up) * init;
     }
-    protected override void StartAnimation(CubeVisual pCube, float pTime)
+    public void RotateUp(float pTime, float pAngle)
     {
-        _Start = true;
-        Debug.Log("Start "+_Start);
+        transform.rotation = Quaternion.AngleAxis(pAngle * pTime, init * Vector3.forward) * init;
     }
-    protected override void OnAnimation(CubeVisual pCube, float pTime)
-    {
-        _On = true;
-        Debug.Log("On "+_On);
-    }
-    protected override void EndAnimation(CubeVisual pCube, float pTime)
-    {
-        _End = true;
-        Debug.Log("End "+_End);
-    }
-
 }

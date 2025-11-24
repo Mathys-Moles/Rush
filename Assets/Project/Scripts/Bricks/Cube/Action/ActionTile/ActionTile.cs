@@ -4,7 +4,7 @@ using UnityEngine;
 public abstract class ActionTile : MonoBehaviour
 {
     [SerializeField] public AnimationType animationType = AnimationType.None;
-
+    public TileUi source;
     protected Transform m_IgnoreCube { get; private set; }
     protected TickManager m_TickManager;
     private Action _Action;
@@ -38,5 +38,18 @@ public abstract class ActionTile : MonoBehaviour
             _Action -= OnTick;
             m_IgnoreCube = null;
         }
+    }
+    public static ActionTile Creat(LevelResource pResource,Vector3 pPosition, Quaternion pInitRotation, TileUi pSource = null)
+    {
+        Transform lT = Instantiate(LinkTile.GetPrefab(pResource.type), PathManager.GetInstance().cubeContainer);
+        ActionTile lTile = lT.GetComponentInChildren<ActionTile>();
+        lT.transform.position = pPosition + Vector3.up;
+        lT.transform.rotation = Quaternion.AngleAxis(pResource.angle, Vector3.up) * pInitRotation;
+        lTile.source = pSource;
+        return lTile;
+    }
+    private void OnDestroy()
+    {
+        if (source != null) source.Count++;
     }
 }
