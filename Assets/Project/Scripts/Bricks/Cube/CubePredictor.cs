@@ -27,8 +27,8 @@ public class CubePredictor : MonoBehaviour
 
     private void Update()
     {
-         PositionSet();
-         SetBehavior();
+        PositionSet();
+        SetBehavior();
     }
     private void SetBehavior()
     {
@@ -43,7 +43,7 @@ public class CubePredictor : MonoBehaviour
         {
             if (!SetActionTileBehavior()) //Get if it's on ActionTile
             {
-                if (Physics.Raycast(transform.position, transform.forward, out _Hit, _RayDistance, _GroundTag)) //Get if it's in front of a wall
+                if (GetWall()) //Get if it's in front of a wall
                 {
                     _Run = false;
                     SetRotate();
@@ -69,7 +69,7 @@ public class CubePredictor : MonoBehaviour
     {
         if (_Hit.collider.gameObject.TryGetComponent(out ActionTile lActionTile))
         {
-            if(!lActionTile.SetAction(this)) return false;
+            if (!lActionTile.SetAction(this)) return false;
             PositionCalcul();
             AddAnimation(lActionTile.animationType);
             return true;
@@ -90,10 +90,17 @@ public class CubePredictor : MonoBehaviour
         _Direction = pDirection;
         PositionCalcul();
     }
+
+    private bool GetWall() => Physics.Raycast(transform.position, transform.forward, out _Hit, _RayDistance, _GroundTag);
     public void SetRotate(float pAngle = 90f)
     {
         transform.rotation = transform.rotation * Quaternion.AngleAxis(pAngle, Vector3.up);
         _Direction = Vector3.zero;
+        if (GetWall())
+        {
+            SetRotate();
+            return;
+        }
         PositionCalcul();
     }
 
@@ -108,7 +115,7 @@ public class CubePredictor : MonoBehaviour
         if (pPrefab == null) pPrefab = PathManager.GetInstance().cubePredictorPrefab;
         if (pPrefab == null)
         {
-            Debug.LogError($"Missing CubePredictor prefab reference. " +$"Set '{nameof(PathManager.cubePredictorPrefab)}' in PathManager or pass a prefab to Create().",PathManager.GetInstance());
+            Debug.LogError($"Missing CubePredictor prefab reference. " + $"Set '{nameof(PathManager.cubePredictorPrefab)}' in PathManager or pass a prefab to Create().", PathManager.GetInstance());
             return null;
         }
         CubePredictor lCube = Instantiate(pPrefab, PathManager.GetInstance().cubeContainer);
