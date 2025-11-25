@@ -4,7 +4,7 @@ public class AnimatedDebuger : MonoBehaviour
 {
     public Vector2 pivot = Vector2.zero;
   public float angle; // en degrés
-    public float size = 1f; // carré de 1x1
+    public float size = 1f; 
     private Vector3 initPos;
 
     public Vector3 direction;

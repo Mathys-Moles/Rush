@@ -7,7 +7,7 @@ public class Fractor : ActionTile
     {
         if (!base.SetAction(pCube)) return false;
 
-        pCube.SetDirectionRotation(_Right ? pCube.transform.right : -pCube.transform.right);
+        pCube.SetGlobalDirection(_Right ? pCube.transform.right : -pCube.transform.right);
         _Right = !_Right;
         return true;
     }

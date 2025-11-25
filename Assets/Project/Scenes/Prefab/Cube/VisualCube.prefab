@@ -47,7 +47,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _AutoStart: 0
   cubeSize: 1
-  cubeScaleOffcet: 0.42
+  cubeScaleOffset: 0.42
 --- !u!1 &7965275663781230869
 GameObject:
   m_ObjectHideFlags: 0

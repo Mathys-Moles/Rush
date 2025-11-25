@@ -1,11 +1,10 @@
-using Unity.VisualScripting;
 using UnityEngine;
-using static LevelManager;
+using System;
 
 public class GameManager : MonoBehaviour
 {
     [SerializeField]private Transform _LvContainer;
-    [SerializeField] private CameraController _Camera;
+    [SerializeField] private BetaCameraController _Camera;
 
     private LevelManager[] _LevelManager;
     private ISelectable _CurrentLv;
@@ -20,14 +19,7 @@ public class GameManager : MonoBehaviour
     {
         if (_LevelManager.Length < pIndex) return;
         if(_CurrentLv != null) _CurrentLv.UnSelect();
-        foreach (Transform child in PathManager.GetInstance().cubeContainer)
-        {
-            Destroy(child.gameObject);
-        }
-        foreach (Transform child in _TileContainer.transform)
-        {
-            Destroy(child.gameObject);
-        }
+      
         TickManager.GetInstance().Reset();
         LevelManager lLv = _LevelManager[pIndex];
 
@@ -39,4 +31,7 @@ public class GameManager : MonoBehaviour
         _Camera.SetTarget(lLv.transform);
         _CurrentLv.Select();
     }
+    public static Action OnReset;
+    public void ResetLv() => OnReset?.Invoke();
+
 }

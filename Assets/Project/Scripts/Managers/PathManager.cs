@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -31,7 +30,11 @@ public class PathManager : MonoBehaviour
     #endregion
     [SerializeField] public CubePredictor cubePredictorPrefab;
     [SerializeField] public CubeVisual cubeVisualPrefab;
+    [SerializeField] public TileUi tileUiPrefab;
     [SerializeField] public Transform cubeContainer;
+    [SerializeField] public Transform tileContainer;
+
+    [SerializeField] public RectTransform UiTileContainer; 
 
     private Dictionary<AnimationType, AnimationCube> _AnimationDico;
     private void Awake()
@@ -45,13 +48,41 @@ public class PathManager : MonoBehaviour
         foreach (AnimationCube lA in Resources.LoadAll<AnimationCube>("Animation"))
         {
             _AnimationDico.Add(lA.type, lA);
-            Debug.Log(lA.type.ToString());
         }
     }
     public AnimationCube GetAnimation(AnimationType pType)
     {
         if (_AnimationDico == null) InitAnimationDico();
-        if (_AnimationDico.ContainsKey(pType)) return _AnimationDico[pType];
+        if (_AnimationDico.ContainsKey(pType))
+        {
+            _AnimationDico[pType].Init();
+            return _AnimationDico[pType];
+        }
+        _AnimationDico[AnimationType.Walk].Init();
         return _AnimationDico[AnimationType.Walk];
+    }
+    public void ResetCube()
+    {
+        foreach (Transform child in cubeContainer)
+        {
+            Destroy(child.gameObject);
+        }
+    }
+    public void ResetTile()
+    {
+        foreach (Transform child in tileContainer)
+        {
+            Destroy(child.gameObject);
+        }
+    }
+    public void ResetUi()
+    {
+        
+        foreach (Transform child in UiTileContainer)
+        {
+            Destroy(child.gameObject);
+        }
+        Debug.Log("reste");
+
     }
 }

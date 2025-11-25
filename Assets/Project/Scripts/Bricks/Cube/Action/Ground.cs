@@ -10,10 +10,20 @@ public class Ground : MonoBehaviour, ISelectable
     }
     public void Select()
     {
-        _Renderer.material.color = Color.blue;
+       
     }
 
     public void UnSelect()
+    {
+        
+    }
+
+    public void OnHover()
+    {
+        _Renderer.material.color = Color.blue;
+    }
+
+    public void UnHover()
     {
         _Renderer.material.color = Color.white;
     }

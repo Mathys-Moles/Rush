@@ -6,7 +6,7 @@ public class Conveyor : ActionTile
     {
         if (!base.SetAction(pCube)) return false;
 
-        pCube.SetDirection(transform.forward);
+        pCube.SetLocalDirection(transform.forward);
         return true;
     }
 }

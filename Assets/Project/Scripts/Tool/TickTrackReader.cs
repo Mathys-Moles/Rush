@@ -7,7 +7,6 @@ public class TickTrackReader : MonoBehaviour
     [SerializeField] private AudioSource _AudioSource;
     [SerializeField] private float _Threshold = 0.2f;
     [SerializeField] private float _MinInterval = 0.05f;
-    [SerializeField] private float _Di = 0.05f;
 
 
     private List<float> _TickTimes = new List<float>();

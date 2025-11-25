@@ -14,14 +14,17 @@ public class Teleporter : ActionTile
     }
     public override bool SetAction(CubePredictor pCube)
     {
-        if(!base.SetAction(pCube)) return false;
+        if (pCube.transform == m_IgnoreCube)
+        {
+            return false;
+        }
         if (teleporterDestination == null)
         {
             Debug.LogError("mis ref Teleporter " + gameObject.name);
             return false;
         }
         pCube.transform.position = teleporterDestination.transform.parent.position;
-        pCube.SetDirection(Vector3.zero);
+        pCube.SetLocalDirection(Vector3.zero);
         teleporterDestination.IgnoreCube(pCube.transform);
         return true;
     }
