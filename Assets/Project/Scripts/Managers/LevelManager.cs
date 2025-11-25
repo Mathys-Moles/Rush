@@ -29,7 +29,8 @@ public class LevelManager : MonoBehaviour, ISelectable
     }
     public void Select()
     {
-        CubeVisual.OnWin += CubeWinCounter;
+        CubeVisual.OnFinish += CubeFinishCounter;
+        GameManager.OnReset += ReStart;
         foreach (Spawner lS in _Spawner)
         {
             lS.Select();
@@ -43,14 +44,25 @@ public class LevelManager : MonoBehaviour, ISelectable
 
     public void UnSelect()
     {
+        CubeVisual.OnFinish -= CubeFinishCounter;
+        GameManager.OnReset -= ReStart;
+
+        ReStart();
+        PathManager.GetInstance().ResetCube();
+        PathManager.GetInstance().ResetTile();
+        PathManager.GetInstance().ResetUi();
+    }
+    public void ReStart()
+    {
         foreach (Spawner lS in _Spawner)
         {
             lS.UnSelect();
         }
-        PathManager.GetInstance().ResetCube();
-        PathManager.GetInstance().ResetUi();
+        foreach (Spawner lS in _Spawner)
+        {
+            lS.Select();
+        }
     }
-
     public void OnHover()
     {
     }
@@ -59,10 +71,16 @@ public class LevelManager : MonoBehaviour, ISelectable
     {
     }
 
-    private void CubeWinCounter()
+    private void CubeFinishCounter(bool pWin)
     {
+        if(!pWin)
+        {
+            Lose();
+            return;
+        }
         _CubeCount++;
         if (_CubeCount >= _TotalCube) Win();
     }
     private void Win() => Debug.Log("Win");
+    private void Lose() => Debug.Log("Lose");
 }

@@ -121,7 +121,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 663542a835b94e7438f494dd6eb2930f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  animationType: 5
+  animationType: 6
+  source: {fileID: 0}
   teleporterDestination: {fileID: 0}
 --- !u!1 &5617427043576013773
 GameObject:

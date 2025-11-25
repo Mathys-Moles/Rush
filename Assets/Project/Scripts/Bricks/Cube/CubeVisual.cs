@@ -26,44 +26,45 @@ public class CubeVisual : TickListener
     private List<AnimationLink> _Animations = new List<AnimationLink>() { new AnimationLink { anim = AnimationType.None, position = Vector3.zero } };
     private AnimationCube _CurrentAnimation;
     private int _AnimationIndex = 0;
+    private int _AnimationCount = 0;
+
 
     private event Action<CubeVisual,float> _AnimationProcess;
 
-    public static Action OnWin;
+    public static Action<bool> OnFinish;
     protected override void Init()
     {
         base.Init();
         _PathManager = PathManager.GetInstance();
+        gameObject.SetActive(false);
     }
     public void SetActive(bool pState)
     {
+        gameObject.SetActive(pState);
         if (pState) ConnectToTick();
         else DisconnectOfTick();
     }
     protected override void OnTick() => AnimationSelect();
     protected override void OnTickRatio(float pTime) => _AnimationProcess?.Invoke(this, pTime);
-   int count =0;
     private void AnimationSelect()
     {
         _AnimationIndex++;
         AnimationLink lNext = _Animations[_AnimationIndex + 1];
-        if (lNext.anim == AnimationType.Win) Win();
-        else if (lNext.anim == AnimationType.Lose) Lose();
-
-
-     
-        if (_CurrentAnimation == null || !_CurrentAnimation.SetAction(_Animations[_AnimationIndex + 1].anim, ref _AnimationProcess))
+        if (lNext.anim == AnimationType.Lose) Lose();
+        if (_AnimationIndex + 1  >= _Animations.Count - 1 && lNext.anim == AnimationType.Win) Win();
+        
+        if (_CurrentAnimation == null || !_CurrentAnimation.SetAction(_Animations[_AnimationIndex + 1].anim,ref _AnimationCount, ref _AnimationProcess))
         {
-            count = 0;
+            _AnimationCount = 0;
             _CurrentAnimation = _PathManager.GetAnimation(lNext.anim);
             _CurrentAnimation.Init();
-            _CurrentAnimation.SetAction(lNext.anim, ref _AnimationProcess);
+            _CurrentAnimation.SetAction(lNext.anim , ref _AnimationCount, ref _AnimationProcess);
         }
         if(_AnimationProcess == null)
         {
             _CurrentAnimation = _PathManager.GetAnimation(AnimationType.Walk);
             _CurrentAnimation.Init();
-            _CurrentAnimation.SetAction(AnimationType.Walk, ref _AnimationProcess);
+            _CurrentAnimation.SetAction(AnimationType.Walk,ref _AnimationCount, ref _AnimationProcess);
         }
         CalculPosition(lNext.position);
     }
@@ -103,11 +104,12 @@ public class CubeVisual : TickListener
 
     private void Win()
     {
-        OnWin?.Invoke();
+        OnFinish?.Invoke(true);
         Destroy(gameObject);
     }
     private void Lose()
     {
+        OnFinish?.Invoke(false);
         Destroy(gameObject);
     }
 }

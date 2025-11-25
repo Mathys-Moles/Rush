@@ -32,6 +32,8 @@ public class PathManager : MonoBehaviour
     [SerializeField] public CubeVisual cubeVisualPrefab;
     [SerializeField] public TileUi tileUiPrefab;
     [SerializeField] public Transform cubeContainer;
+    [SerializeField] public Transform tileContainer;
+
     [SerializeField] public RectTransform UiTileContainer; 
 
     private Dictionary<AnimationType, AnimationCube> _AnimationDico;
@@ -64,11 +66,14 @@ public class PathManager : MonoBehaviour
         foreach (Transform child in cubeContainer)
         {
             Destroy(child.gameObject);
-            Debug.Log(child.gameObject);
         }
-      
-        Debug.Log("reste");
-
+    }
+    public void ResetTile()
+    {
+        foreach (Transform child in tileContainer)
+        {
+            Destroy(child.gameObject);
+        }
     }
     public void ResetUi()
     {

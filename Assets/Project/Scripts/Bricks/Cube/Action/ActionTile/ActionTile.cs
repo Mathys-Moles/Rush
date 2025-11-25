@@ -41,7 +41,7 @@ public abstract class ActionTile : MonoBehaviour
     }
     public static ActionTile Creat(LevelResource pResource,Vector3 pPosition, Quaternion pInitRotation, TileUi pSource = null)
     {
-        Transform lT = Instantiate(LinkTile.GetPrefab(pResource.type), PathManager.GetInstance().cubeContainer);
+        Transform lT = Instantiate(LinkTile.GetPrefab(pResource.type), PathManager.GetInstance().tileContainer);
         ActionTile lTile = lT.GetComponentInChildren<ActionTile>();
         lT.transform.position = pPosition + Vector3.up;
         lT.transform.rotation = Quaternion.AngleAxis(pResource.angle, Vector3.up) * pInitRotation;

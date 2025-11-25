@@ -6,7 +6,6 @@ public abstract class AnimationCube : ScriptableObject
 {
     public AnimationType type;
 
-    protected int m_Count = 0;
 
     protected bool _Before { get; set; } = true;
     protected bool _Start { get; set; } = true;
@@ -34,41 +33,40 @@ public abstract class AnimationCube : ScriptableObject
         Init();
     }
 
-    public bool SetAction(AnimationType pType, ref Action<CubeVisual,float> pAction)
+    public bool SetAction(AnimationType pType,ref int pCount, ref Action<CubeVisual,float> pAction)
     {
 
         if (pType != type)
         {
-            Debug.Log(_End+" is _End");
             if (_End && !_Exit)
             {
                 pAction = EndAnimation;
                 _Exit = true;
-                Debug.Log("Exit" + type.ToString());
                 return true;
             }
-            Debug.Log("Exit becos Change " + type.ToString());
             Init();
+            pCount = 0;
             pAction = null;
             return false;
         }
-        if (m_Count == 2)
+        if (pCount == 2)
         {
-            pAction = _Phases[m_Count];
-            Debug.Log("sucess " + m_Count);
+            pAction = _Phases[pCount];
             return true;
         }
-        while (m_Count <= 2)
+        while (pCount <= 2)
         {
-            if (IsPhaseActive(m_Count))
+            if (IsPhaseActive(pCount))
             {
-                pAction = _Phases[m_Count];
-                m_Count++;
-                return true; // ici
+                pAction = _Phases[pCount];
+                pCount++;
+                return true;
             }
-            m_Count++;
+            pCount++;
         }
         Init();
+        pCount = 0;
+
         pAction = null;
         return false;
     }
@@ -76,7 +74,6 @@ public abstract class AnimationCube : ScriptableObject
     {
         _Exit = false;
         //m_CurrentAnimation = BeforeAnimation;
-        m_Count = 0;
     }
     public virtual Action<CubeVisual, float> GetActions()
     {

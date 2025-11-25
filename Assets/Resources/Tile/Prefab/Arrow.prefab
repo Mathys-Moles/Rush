@@ -153,4 +153,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07d9186aed07da94c81d112ad533b57f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  animationType: 6
+  animationType: 7
+  source: {fileID: 0}

@@ -96,6 +96,7 @@ public class CameraControler : MonoBehaviour
     }
     public static Action<RaycastHit> OnCollide;
 
+ 
     private void OnRay()
     {
         if (_Ray.GetRay(Input.mousePosition, _Layer, out RaycastHit lHit))

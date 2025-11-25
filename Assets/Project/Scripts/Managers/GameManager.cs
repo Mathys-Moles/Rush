@@ -1,6 +1,5 @@
-using Unity.VisualScripting;
 using UnityEngine;
-using static LevelManager;
+using System;
 
 public class GameManager : MonoBehaviour
 {
@@ -32,6 +31,7 @@ public class GameManager : MonoBehaviour
         _Camera.SetTarget(lLv.transform);
         _CurrentLv.Select();
     }
+    public static Action OnReset;
+    public void ResetLv() => OnReset?.Invoke();
 
-  
 }

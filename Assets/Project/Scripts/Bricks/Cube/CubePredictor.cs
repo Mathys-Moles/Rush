@@ -15,23 +15,28 @@ public class CubePredictor : MonoBehaviour
     //PHYSIQUE
     private RaycastHit _Hit;
     [SerializeField] private float _RayDistance;
-
+    private int _Count;
     private bool _Run = true;
 
     private void Start()
     {
         SetLocalDirection(Vector3.zero);
         AddAnimation(AnimationType.Spawn);
+        TickManager.GetInstance().DoTick += OnTick;
+    }
+    private void OnDestroy()
+    {
+        TickManager.GetInstance().DoTick -= OnTick;
     }
 
-
-    private void Update()
+    private void OnTick()
     {
         PositionSet();
         SetBehavior();
     }
     private void SetBehavior()
     {
+        _Count++;
         if (!_Run)
         {
             _Run = true;
@@ -63,7 +68,7 @@ public class CubePredictor : MonoBehaviour
             _VisualCube.AddAnimation(AnimationType.Fall, _ToPosition);
             //AddAnimation(AnimationType.Fall, AnimationType.Fall);
         }
-        _VisualCube.SetActive(true);
+        if(_Count >= _TickForActivetVisual)_VisualCube.SetActive(true);
     }
     private bool SetActionTileBehavior()
     {
@@ -104,8 +109,8 @@ public class CubePredictor : MonoBehaviour
         PositionCalcul();
     }
 
-    private void AddAnimation(AnimationType pType) => _VisualCube.AddAnimation(pType, _ToPosition);
-    private void AddAnimation(AnimationType pNewType, AnimationType pLastType)
+    public void AddAnimation(AnimationType pType) => _VisualCube.AddAnimation(pType, _ToPosition);
+    public void AddAnimation(AnimationType pNewType, params AnimationType[] pLastType)
     {
         _VisualCube.AddAnimation(pNewType, _ToPosition);
         _VisualCube.ChangeLast(pLastType);
