@@ -1,26 +1,22 @@
 using System;
-using System.IO;
 using System.Linq;
+using UnityEditor;
 using UnityEngine;
-using UnityEngine.UI;
-public enum TypeOfTile { Arrow, Conveyor, Stopper, Teleporter, TurnStile }
-[Serializable]
-public struct LevelResource
-{
-    public TypeOfTile type;
-    public float angle;
-    public int count;
-}
+
+
 
 public class LevelManager : MonoBehaviour, ISelectable
 {
 
-    private Spawner[] _Spawner;
-    [SerializeField] public LevelResource[] levelResources;
-    private int _TotalCube;
+    [SerializeField] private Spawner[] _Spawner;
+    [SerializeField] public TileData[] levelResources;
+    [SerializeField] private int _TotalCube;
     private int _CubeCount;
-    private void Start()
+
+    [OnEditButton]
+    private void LoadLv()
     {
+        _TotalCube = 0;
         _Spawner = GetComponentsInChildren<Spawner>();
         foreach (Spawner lPawner in _Spawner)
         {
@@ -30,38 +26,24 @@ public class LevelManager : MonoBehaviour, ISelectable
     public void Select()
     {
         CubeVisual.OnFinish += CubeFinishCounter;
-        GameManager.OnReset += ReStart;
-        foreach (Spawner lS in _Spawner)
-        {
-            lS.Select();
-        }
-        foreach (LevelResource lResours in levelResources)
-        {
-            TileUi lI = Instantiate(PathManager.GetInstance().tileUiPrefab, PathManager.GetInstance().UiTileContainer);
-            lI.SetTile(lResours);
-        }
+        GameManager.OnReset += OnReset;
+
+        foreach (Spawner lS in _Spawner) lS.Select();
+        foreach (TileData lResours in levelResources) TileUi.Create(lResours);
     }
 
     public void UnSelect()
     {
         CubeVisual.OnFinish -= CubeFinishCounter;
-        GameManager.OnReset -= ReStart;
+        GameManager.OnReset -= OnReset;
+        OnReset();
 
-        ReStart();
-        PathManager.GetInstance().ResetCube();
-        PathManager.GetInstance().ResetTile();
-        PathManager.GetInstance().ResetUi();
+        PathManager lPath = PathManager.GetInstance();
+        lPath.ClearChild(lPath.cubeContainer, lPath.UiTileContainer, lPath.tileContainer);
     }
-    public void ReStart()
+    public void OnReset()
     {
-        foreach (Spawner lS in _Spawner)
-        {
-            lS.UnSelect();
-        }
-        foreach (Spawner lS in _Spawner)
-        {
-            lS.Select();
-        }
+        foreach (Spawner lS in _Spawner) lS.Reset();
     }
     public void OnHover()
     {
@@ -71,9 +53,9 @@ public class LevelManager : MonoBehaviour, ISelectable
     {
     }
 
-    private void CubeFinishCounter(bool pWin)
+    private void CubeFinishCounter(bool pWin,Vector3 pPos)
     {
-        if(!pWin)
+        if (!pWin)
         {
             Lose();
             return;

@@ -31,16 +31,14 @@ public class CubeVisual : TickListener
 
     private event Action<CubeVisual,float> _AnimationProcess;
 
-    public static Action<bool> OnFinish;
+    public static Action<bool,Vector3> OnFinish;
     protected override void Init()
     {
         base.Init();
         _PathManager = PathManager.GetInstance();
-        gameObject.SetActive(false);
     }
     public void SetActive(bool pState)
     {
-        gameObject.SetActive(pState);
         if (pState) ConnectToTick();
         else DisconnectOfTick();
     }
@@ -104,12 +102,13 @@ public class CubeVisual : TickListener
 
     private void Win()
     {
-        OnFinish?.Invoke(true);
+        Finish(true);
         Destroy(gameObject);
     }
     private void Lose()
     {
-        OnFinish?.Invoke(false);
+        Finish(false);
         Destroy(gameObject);
     }
+    private void Finish(bool pState) => OnFinish?.Invoke(pState, transform.position);
 }

@@ -6,7 +6,7 @@ public class TileUi : MonoBehaviour
 {
     [SerializeField] private Text _CountUi;
     [SerializeField] private Image _Image;
-    public LevelResource Resource { get; private set; }
+    public TileData Resource { get; private set; }
     public static Action<TileUi> OnSelect;
     private static List<TileUi> TileUiList = new();
     private int _Count;
@@ -24,12 +24,13 @@ public class TileUi : MonoBehaviour
         TileUiList.Add(this);
     }
     private void SetTexture(Material pMat) => _Image.material = pMat;
-    public void SetTile(LevelResource lResource)
+    public TileUi SetTile(TileData lResource)
     {
         Count = lResource.count;
         SetTexture(LinkTile.GetTexture(lResource.type));
         _Image.rectTransform.eulerAngles = Vector3.forward * lResource.angle;
         Resource = lResource;
+        return this;
     }
     public void Click()
     {
@@ -48,4 +49,6 @@ public class TileUi : MonoBehaviour
         }
         return TileUiList[lNextIndex];
     }
+    public static TileUi Create(TileData pDate) => Instantiate(PathManager.GetInstance().tileUiPrefab, PathManager.GetInstance().UiTileContainer).SetTile(pDate);
+
 }

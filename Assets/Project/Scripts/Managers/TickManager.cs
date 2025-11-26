@@ -3,50 +3,17 @@ using UnityEngine;
 
 public class TickManager : Playable
 {
-    #region Singelton
-    private static TickManager _Instance;
-    public static TickManager GetInstance()
-    {
-        if (_Instance == null)
-        {
-          GameObject lObject = new GameObject(nameof(TickManager));
-          lObject.AddComponent<TickManager>();
-        }
-        return _Instance;
-    }
-    private void SetInstance()
-    {
-        if(_Instance == null)
-        {
-            _Instance = this;
-            return;
-        }
-        else
-        {
-            Debug.Log($"an instance of {nameof(TickManager)} already exists");
-            Destroy(this);
-        }
-    }
-    #endregion
-    private float _ElapsedTime = 0f;
     [SerializeField] private float _DurationTicks = 1f;
-    [SerializeField] private float _DurationBetweenTicks = 0f;
-    private float _Ratio;
+    [SerializeField] private float _DurationBetweenTicks;
+    private float _ElapsedTime;
 
-    public event Action DoTick;
-    public event Action<float> DoTickRatio;
-
-
-    private void Awake()
-    {
-        SetInstance();
-    }
+    public static event Action DoTick;
+    public static event Action<float> DoTickRatio;
    
     private void Update()
     {
        if(m_Run) Tick();
     }
-
     private void Tick()
     {
         _ElapsedTime += Time.deltaTime;
@@ -55,13 +22,7 @@ public class TickManager : Playable
             _ElapsedTime = 0f;
             DoTick?.Invoke();
         }
-        _Ratio = Mathf.Clamp(_ElapsedTime / _DurationTicks,0f,1f);
-        DoTickRatio?.Invoke(_Ratio);
+        DoTickRatio?.Invoke(Mathf.Clamp(_ElapsedTime / _DurationTicks, 0f, 1f));
     }
-
-    public void Reset()
-    {
-        _ElapsedTime = 0f;
-        Debug.Log(nameof(TickManager) + " " + _ElapsedTime);
-    }
+    public void Reset() => _ElapsedTime = 0f;
 }

@@ -2,34 +2,29 @@ using UnityEngine;
 
 public class TickListener : MonoBehaviour
 {
-    [SerializeField] private bool _AutoStart;
-    private TickManager _TickManager;
+    [SerializeField] private bool _AutoStart = true;
     public bool IsConnected { get; private set; }
-    protected virtual void Start() => Init();
-    protected virtual void OnDestroy() => DisconnectOfTick();
-
+    protected virtual void OnEnable() => Init();
+    protected virtual void OnDisable() => DisconnectOfTick();
     protected virtual void Init()
     {
-        _TickManager = TickManager.GetInstance();
         if (_AutoStart) ConnectToTick();
     }
     protected void ConnectToTick()
     {
         if (IsConnected) return;
         IsConnected = true;
-        _TickManager.DoTick += HandleTick;
-        _TickManager.DoTickRatio += HandleTickRatio;
+        TickManager.DoTick += OnTick;
+        TickManager.DoTickRatio += OnTickRatio;
     }
     protected void DisconnectOfTick()
     {
         if (!IsConnected) return;
         IsConnected = false;
-        _TickManager.DoTick -= HandleTick;
-        _TickManager.DoTickRatio -= HandleTickRatio;
+        TickManager.DoTick -= OnTick;
+        TickManager.DoTickRatio -= OnTickRatio;
     }
 
-    private void HandleTick() => OnTick();
-    private void HandleTickRatio(float pTime) => OnTickRatio(pTime);
     /// <summary>Call at each tick</summary>
     protected virtual void OnTick() { }
     /// <summary>

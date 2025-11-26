@@ -70,9 +70,10 @@ public abstract class AnimationCube : ScriptableObject
         pAction = null;
         return false;
     }
-    public virtual void Init()
+    public virtual AnimationCube Init()
     {
         _Exit = false;
+        return this;
         //m_CurrentAnimation = BeforeAnimation;
     }
     public virtual Action<CubeVisual, float> GetActions()

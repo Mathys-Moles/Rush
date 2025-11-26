@@ -38,13 +38,13 @@ public class Spawner : MonoBehaviour
 
     public void Select()
     {
-        TickManager.GetInstance().DoTick += OnTick;
+        TickManager.DoTick += OnTick;
         Debug.Log("Select");
     }
 
     public void UnSelect()
     {
-        TickManager.GetInstance().DoTick -= OnTick;
+        TickManager.DoTick -= OnTick;
         Reset();
     }
 }

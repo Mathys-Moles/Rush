@@ -1,6 +1,5 @@
 using UnityEngine;
 
-[RequireComponent (typeof(CubeCollider),typeof(Rigidbody))]
 public class CubeCollider : MonoBehaviour
 {
     private void OnTriggerEnter(UnityEngine.Collider other)

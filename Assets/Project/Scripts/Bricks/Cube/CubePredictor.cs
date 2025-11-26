@@ -22,14 +22,10 @@ public class CubePredictor : MonoBehaviour
     {
         SetLocalDirection(Vector3.zero);
         AddAnimation(AnimationType.Spawn);
-        TickManager.GetInstance().DoTick += OnTick;
     }
-    private void OnDestroy()
-    {
-        TickManager.GetInstance().DoTick -= OnTick;
-    }
+    
 
-    private void OnTick()
+    private void Update()
     {
         PositionSet();
         SetBehavior();

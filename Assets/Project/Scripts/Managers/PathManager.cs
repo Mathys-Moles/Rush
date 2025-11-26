@@ -34,14 +34,15 @@ public class PathManager : MonoBehaviour
     [SerializeField] public Transform cubeContainer;
     [SerializeField] public Transform tileContainer;
 
-    [SerializeField] public RectTransform UiTileContainer; 
+    [SerializeField] public RectTransform UiTileContainer;
 
-    private Dictionary<AnimationType, AnimationCube> _AnimationDico;
+    [SerializeField] private Dictionary<AnimationType, AnimationCube> _AnimationDico;
     private void Awake()
     {
         SetInstance();
         InitAnimationDico();
     }
+
     private void InitAnimationDico()
     {
         _AnimationDico = new Dictionary<AnimationType, AnimationCube>();
@@ -53,36 +54,17 @@ public class PathManager : MonoBehaviour
     public AnimationCube GetAnimation(AnimationType pType)
     {
         if (_AnimationDico == null) InitAnimationDico();
-        if (_AnimationDico.ContainsKey(pType))
-        {
-            _AnimationDico[pType].Init();
-            return _AnimationDico[pType];
-        }
-        _AnimationDico[AnimationType.Walk].Init();
-        return _AnimationDico[AnimationType.Walk];
-    }
-    public void ResetCube()
-    {
-        foreach (Transform child in cubeContainer)
-        {
-            Destroy(child.gameObject);
-        }
-    }
-    public void ResetTile()
-    {
-        foreach (Transform child in tileContainer)
-        {
-            Destroy(child.gameObject);
-        }
-    }
-    public void ResetUi()
-    {
-        
-        foreach (Transform child in UiTileContainer)
-        {
-            Destroy(child.gameObject);
-        }
-        Debug.Log("reste");
 
+        if (_AnimationDico.ContainsKey(pType)) return _AnimationDico[pType].Init();
+        return _AnimationDico[AnimationType.Walk].Init();
+    }
+    public void ClearChild(Transform pParent)
+    {
+        foreach (Transform lChild in pParent) Destroy(lChild.gameObject);
+    }
+    public void ClearChild(params Transform[] pParents)
+    {
+        foreach (Transform lParent in pParents)
+            foreach (Transform lChild in lParent) Destroy(lChild.gameObject);
     }
 }
