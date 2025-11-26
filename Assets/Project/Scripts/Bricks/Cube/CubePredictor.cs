@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.Rendering;
+using System;
 
 public class CubePredictor : MonoBehaviour
 {
@@ -18,35 +18,51 @@ public class CubePredictor : MonoBehaviour
     private int _Count;
     private bool _Run = true;
 
+    private Action DoAction;
     private void Start()
     {
         SetLocalDirection(Vector3.zero);
         AddAnimation(AnimationType.Spawn);
-    }
-    
 
-    private void Update()
-    {
-        PositionSet();
-        SetBehavior();
+        SetAction();
     }
-    private void SetBehavior()
+    private void OnDisable()
+    {
+        UnSetAction();
+    }
+    private void SetAction()
+    {
+        DoAction += PositionSet;
+        DoAction += SetBehavior;
+        DoAction += VisualLauncher;
+    }
+    private void UnSetAction()
+    {
+        DoAction = null;
+    }
+    private void VisualLauncher()
     {
         _Count++;
-        if (!_Run)
+        if (_Count < _TickForActivetVisual) return;
+        _VisualCube.SetActive(true);
+        DoAction -= VisualLauncher;
+    }
+    private void Update() => DoAction?.Invoke();
+    private void SetBehavior()
+    {
+        if (!_Run) //See if Cube is in pause
         {
             _Run = true;
             SetLocalDirection(Vector3.zero);
             AddAnimation(AnimationType.None);
             return;
         }
-        if (Physics.Raycast(transform.position, Vector3.down, out _Hit, _RayDistance, _GroundTag)) //Get if it's on ground
+        if (GetFloor())
         {
             if (!SetActionTileBehavior()) //Get if it's on ActionTile
             {
-                if (GetWall()) //Get if it's in front of a wall
+                if (GetWall())
                 {
-                    _Run = false;
                     SetRotate();
                     AddAnimation(AnimationType.Collide);
                 }
@@ -60,11 +76,8 @@ public class CubePredictor : MonoBehaviour
         else
         {
             SetLocalDirection(Vector3.down);
-            _VisualCube.ChangeLast(AnimationType.Fall, AnimationType.Fall);
-            _VisualCube.AddAnimation(AnimationType.Fall, _ToPosition);
-            //AddAnimation(AnimationType.Fall, AnimationType.Fall);
+            AddAnimation(AnimationType.Fall, AnimationType.Fall, AnimationType.Fall);
         }
-        if(_Count >= _TickForActivetVisual)_VisualCube.SetActive(true);
     }
     private bool SetActionTileBehavior()
     {
@@ -93,23 +106,34 @@ public class CubePredictor : MonoBehaviour
     }
 
     private bool GetWall() => Physics.Raycast(transform.position, transform.forward, out _Hit, _RayDistance, _GroundTag);
+    private bool GetFloor() => Physics.Raycast(transform.position, Vector3.down, out _Hit, _RayDistance, _GroundTag);
     public void SetRotate(float pAngle = 90f)
     {
-        transform.rotation = transform.rotation * Quaternion.AngleAxis(pAngle, Vector3.up);
+        _Run = false;
         _Direction = Vector3.zero;
-        if (GetWall())
+        for(int i = 0; i <= 3;i++)
         {
-            SetRotate();
-            return;
+            transform.rotation = transform.rotation * Quaternion.AngleAxis(pAngle, Vector3.up);
+            if (!GetWall())
+            {
+                PositionCalcul();
+                return;
+            }
         }
-        PositionCalcul();
+        AddAnimation(AnimationType.Lose, AnimationType.Lose, AnimationType.Lose);
+        Destroy(gameObject);
     }
 
-    public void AddAnimation(AnimationType pType) => _VisualCube.AddAnimation(pType, _ToPosition);
+    public void AddAnimation(AnimationType pType)
+    {
+        if (_VisualCube == null) return;
+        _VisualCube.AddAnimation(pType, _ToPosition);
+    }
     public void AddAnimation(AnimationType pNewType, params AnimationType[] pLastType)
     {
-        _VisualCube.AddAnimation(pNewType, _ToPosition);
+        if(_VisualCube == null) return;
         _VisualCube.ChangeLast(pLastType);
+        _VisualCube.AddAnimation(pNewType, _ToPosition);
     }
     public static CubePredictor Create(Vector3 pPos, Vector3 pDir, Team pTeam, CubePredictor pPrefab = null)
     {

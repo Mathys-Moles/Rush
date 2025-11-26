@@ -24,5 +24,6 @@ public class TickManager : Playable
         }
         DoTickRatio?.Invoke(Mathf.Clamp(_ElapsedTime / _DurationTicks, 0f, 1f));
     }
+    public void SetDurationTick(float pValue) => _DurationTicks = pValue;
     public void Reset() => _ElapsedTime = 0f;
 }

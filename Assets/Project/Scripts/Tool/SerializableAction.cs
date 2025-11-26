@@ -27,3 +27,4 @@ public class SerializableAction<T , T1>
         return (T t) => method.Invoke(target, new object[] { t , value });
     }
 }
+

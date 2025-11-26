@@ -14,8 +14,6 @@ public abstract class AnimationCube : ScriptableObject
 
     protected bool _Exit = false;
 
-    protected Action<CubeVisual, float> m_CurrentAnimation;
-
     private readonly Action<CubeVisual, float>[] _Phases;
 
     protected AnimationCube()
@@ -26,16 +24,11 @@ public abstract class AnimationCube : ScriptableObject
             StartAnimation,
             OnAnimation,
         };
-        BeforeAnimation(null, 0f);
-        StartAnimation(null, 0f);
-        OnAnimation(null, 0f);
-        EndAnimation(null, 0f);
         Init();
     }
 
     public bool SetAction(AnimationType pType,ref int pCount, ref Action<CubeVisual,float> pAction)
     {
-
         if (pType != type)
         {
             if (_End && !_Exit)
@@ -72,22 +65,22 @@ public abstract class AnimationCube : ScriptableObject
     }
     public virtual AnimationCube Init()
     {
+        _Before = _Start = _On = _End = true;
+        BeforeAnimation(null, 0f);
+        StartAnimation(null, 0f);
+        OnAnimation(null, 0f);
+        EndAnimation(null, 0f);
+
         _Exit = false;
         return this;
-        //m_CurrentAnimation = BeforeAnimation;
     }
-    public virtual Action<CubeVisual, float> GetActions()
-    {
-        return m_CurrentAnimation;
-    }
-
+  
     private bool IsPhaseActive(int i)
     {
         return i switch
         {
             0 => _Before,
             1 => _Start,
-            2 => _On,
             _ => _On
         };
     }

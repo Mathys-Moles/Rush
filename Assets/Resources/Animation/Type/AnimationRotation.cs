@@ -22,16 +22,6 @@ public class AnimationRotation : AnimationCube
     [SerializeField] private Curves _OnCurve = new();
     [SerializeField] private Curves _EndCurve = new();
 
-    public override AnimationCube Init()
-    {
-        base.Init();
-        _Before = _Start = _On = _End = true;
-        BeforeAnimation(null, 0f);
-        StartAnimation(null, 0f);
-        OnAnimation(null, 0f);
-        EndAnimation(null, 0f);
-        return this;
-    }
     protected override void BeforeAnimation(CubeVisual pCube, float pTime)
     {
         if (!_BeforeCurve.active)

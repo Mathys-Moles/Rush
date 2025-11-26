@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-public enum AnimationType {/*classic*/ None, Walk, Collide, Fall, Win , Lose,/*interaction*/ Teleport, Arrow, Conveyor, Spawn, Stopper, Taregt, TurnStile }
+public enum AnimationType {/*classic*/ None, Walk, Collide, Fall, Win, Lose,/*interaction*/ Teleport, Arrow, Conveyor, Spawn, Stopper, Taregt, TurnStile }
 
 public class CubeVisual : TickListener
 {
@@ -29,18 +29,13 @@ public class CubeVisual : TickListener
     private int _AnimationCount = 0;
 
 
-    private event Action<CubeVisual,float> _AnimationProcess;
+    private event Action<CubeVisual, float> _AnimationProcess;
 
-    public static Action<bool,Vector3> OnFinish;
+    public static Action<bool, Vector3> OnFinish;
     protected override void Init()
     {
         base.Init();
         _PathManager = PathManager.GetInstance();
-    }
-    public void SetActive(bool pState)
-    {
-        if (pState) ConnectToTick();
-        else DisconnectOfTick();
     }
     protected override void OnTick() => AnimationSelect();
     protected override void OnTickRatio(float pTime) => _AnimationProcess?.Invoke(this, pTime);
@@ -48,27 +43,36 @@ public class CubeVisual : TickListener
     {
         _AnimationIndex++;
         AnimationLink lNext = _Animations[_AnimationIndex + 1];
-        if (lNext.anim == AnimationType.Lose) Lose();
-        if (_AnimationIndex + 1  >= _Animations.Count - 1 && lNext.anim == AnimationType.Win) Win();
-        
-        if (_CurrentAnimation == null || !_CurrentAnimation.SetAction(_Animations[_AnimationIndex + 1].anim,ref _AnimationCount, ref _AnimationProcess))
-        {
-            _AnimationCount = 0;
-            _CurrentAnimation = _PathManager.GetAnimation(lNext.anim);
-            _CurrentAnimation.Init();
-            _CurrentAnimation.SetAction(lNext.anim , ref _AnimationCount, ref _AnimationProcess);
-        }
-        if(_AnimationProcess == null)
-        {
-            _CurrentAnimation = _PathManager.GetAnimation(AnimationType.Walk);
-            _CurrentAnimation.Init();
-            _CurrentAnimation.SetAction(AnimationType.Walk,ref _AnimationCount, ref _AnimationProcess);
-        }
+        if(GetFinsh(lNext)) return;
+
+        if (_CurrentAnimation == null || !_CurrentAnimation.SetAction(lNext.anim, ref _AnimationCount, ref _AnimationProcess)) 
+            SetAnimation(lNext.anim);
+        if (_AnimationProcess == null)
+            SetAnimation(AnimationType.Walk);
+
         CalculPosition(lNext.position);
     }
 
-    
-
+    private void SetAnimation(AnimationType pAnimation)
+    {
+        _AnimationCount = 0;
+        _CurrentAnimation = _PathManager.GetAnimation(pAnimation).Init();
+        _CurrentAnimation.SetAction(pAnimation, ref _AnimationCount, ref _AnimationProcess);
+    }
+    private bool GetFinsh(AnimationLink pNextAnimation)
+    {
+        if (pNextAnimation.anim == AnimationType.Lose)
+        {
+            Lose();
+            return true;
+        }
+        if (pNextAnimation.anim == AnimationType.Win && _AnimationIndex + 1 >= _Animations.Count - 1)
+        {
+            Win();
+            return true;
+        }
+        return false;
+    }
     public void AddAnimation(AnimationType pAnimation, Vector3 pDirection) => _Animations.Add(new AnimationLink { anim = pAnimation, position = pDirection });
     public void ChangeLast(params AnimationType[] pAnimation)
     {
