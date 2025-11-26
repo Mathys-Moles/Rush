@@ -30,7 +30,6 @@ public class AnimationRotation : AnimationCube
             return;
         }
         if (pCube == null) return;
-        Debug.Log("In Before");
         RotateCube(pCube, _BeforeCurve, pTime);
     }
 
@@ -42,8 +41,6 @@ public class AnimationRotation : AnimationCube
             return;
         }
         if (pCube == null) return;
-        Debug.Log("In Start");
-
         RotateCube(pCube, _StartCurve, pTime);
     }
 
@@ -55,8 +52,6 @@ public class AnimationRotation : AnimationCube
             return;
         }
         if (pCube == null) return;
-        Debug.Log("In On");
-
         RotateCube(pCube, _OnCurve, pTime);
     }
 
@@ -91,6 +86,8 @@ public class AnimationRotation : AnimationCube
             + Vector3.up * ((Mathf.Sqrt(2) * pCube.cubeSize - 1f) / 2f) * t
             + Vector3.up * pCurve.scaleCurve.Evaluate(pTime) * pCube.cubeScaleOffset;
     }
+
+  
     private Vector3 GetHighestDirection(Transform pTransform)
     {
         Vector3 lBest = Vector3.zero;

@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using System.Collections.Generic;
 
 public class CubePredictor : MonoBehaviour
 {
@@ -15,10 +16,12 @@ public class CubePredictor : MonoBehaviour
     //PHYSIQUE
     private RaycastHit _Hit;
     [SerializeField] private float _RayDistance;
+    [SerializeField] private float _CollideRange = 0.5f;
     private int _Count;
     private bool _Run = true;
 
     private Action DoAction;
+    public static List<CubePredictor> cubes = new();
     private void Start()
     {
         SetLocalDirection(Vector3.zero);
@@ -26,9 +29,14 @@ public class CubePredictor : MonoBehaviour
 
         SetAction();
     }
+    private void OnEnable()
+    {
+        cubes.Add(this);
+    }
     private void OnDisable()
     {
         UnSetAction();
+        cubes.Remove(this);
     }
     private void SetAction()
     {
@@ -78,6 +86,8 @@ public class CubePredictor : MonoBehaviour
             SetLocalDirection(Vector3.down);
             AddAnimation(AnimationType.Fall, AnimationType.Fall, AnimationType.Fall);
         }
+
+        CheakCollide();
     }
     private bool SetActionTileBehavior()
     {
@@ -107,6 +117,21 @@ public class CubePredictor : MonoBehaviour
 
     private bool GetWall() => Physics.Raycast(transform.position, transform.forward, out _Hit, _RayDistance, _GroundTag);
     private bool GetFloor() => Physics.Raycast(transform.position, Vector3.down, out _Hit, _RayDistance, _GroundTag);
+    private bool CheakCollide()
+    {
+        foreach(CubePredictor lC in cubes)
+        {
+            if(lC == this) continue;
+            float lDistance = (lC.transform.position - transform.position).magnitude;
+            if (lDistance <= _CollideRange)
+            {
+                AddAnimation(AnimationType.Lose, AnimationType.Lose);
+                lC.AddAnimation(AnimationType.Lose, AnimationType.Lose);
+                return true;
+            }
+        }
+        return false;
+    }
     public void SetRotate(float pAngle = 90f)
     {
         _Run = false;
