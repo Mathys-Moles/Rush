@@ -35,7 +35,7 @@ public class CameraControler : MonoBehaviour
     {
         _Action = null;
         if (_CurrentLevel != null) _CurrentLevel.UnSelect();
-        if(_CurrentSelected != null) _CurrentSelected.UnHover();
+        if (_CurrentSelected != null) _CurrentSelected.UnHover();
         _CurrentLevel = null;
         _CurrentSelected = null;
         transform.position = pTarget.position;
@@ -96,7 +96,7 @@ public class CameraControler : MonoBehaviour
     }
     public static Action<RaycastHit> OnCollide;
 
- 
+
     private void OnRay()
     {
         if (_Ray.GetRay(Input.mousePosition, _Layer, out RaycastHit lHit))
@@ -117,12 +117,20 @@ public class CameraControler : MonoBehaviour
                         _Layer = 1 << LayerMask.NameToLayer("Ground");
                         _CurrentLevel = lSelectable;
                     }
-                    else if (lSelectable is Ground) OnCollide?.Invoke(lHit);
                     _CurrentSelected.Select();
+                    _CurrentSelected = null;
                 }
             }
-          //  if (Input.GetMouseButtonDown(0) && lHit.collider.gameObject.CompareTag("ActionTile")) Destroy(lHit.collider.gameObject);
+            else if (Input.GetMouseButtonDown(0)) OnCollide?.Invoke(lHit);
+            else if (_CurrentSelected != null)
+            {
+                _CurrentSelected.UnHover();
+                _CurrentSelected = null;
+            }
+
+
         }
+        
     }
     private void OnDisable()
     {

@@ -6,7 +6,6 @@ public class Fractor : ActionTile
     public override bool SetAction(CubePredictor pCube)
     {
         if (!base.SetAction(pCube)) return false;
-
         pCube.SetGlobalDirection(_Right ? pCube.transform.right : -pCube.transform.right);
         _Right = !_Right;
         return true;

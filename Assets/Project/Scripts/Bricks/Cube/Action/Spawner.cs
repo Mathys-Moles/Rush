@@ -1,6 +1,5 @@
 using UnityEngine;
-
-public class Spawner : MonoBehaviour
+public class Spawner : TickListener
 {
     [SerializeField] private int _NTickFirstSpawn;
     [SerializeField] private int _NTickBetweenSpawn;
@@ -8,43 +7,32 @@ public class Spawner : MonoBehaviour
     [SerializeField] private Team _Team = Team.blue;
     private int _TickCount = 0;
     private int _SpawnCount = 0;
-    private bool _Finish = false;
 
-    private void Start()
+    [OnEditButton] private void SetColor() => GetComponent<Renderer>().material.color = ColorTeam.GetTeamColor(_Team);
+    protected override void OnTick()
     {
-        GetComponent<Renderer>().material.color = ColorTeam.GetTeamColor(_Team);
-        
-    }
-
-    private void OnTick()
-    {
-        if (_Finish) return;
         _TickCount++;
         if (_TickCount < _NTickFirstSpawn) return;
         if ((_TickCount - _NTickFirstSpawn) % _NTickBetweenSpawn == 0)
         {
             _SpawnCount++;
             CubePredictor.Create(transform.position + Vector3.up,transform.forward,_Team);
-            if (_SpawnCount >= NSpawn) _Finish = true; //TickManager.GetInstance().DoTick -= OnTick;
+            if (_SpawnCount >= NSpawn)
+            {
+               SetActive(false);
+            }
         }
     }
-
     public void Reset()
     {
         _TickCount = 0;
         _SpawnCount = 0;
-        _Finish = false;
+        SetActive(true);
     }
-
     public void Select()
     {
-        TickManager.DoTick += OnTick;
-        Debug.Log("Select");
-    }
-
-    public void UnSelect()
-    {
-        TickManager.DoTick -= OnTick;
+        SetActive(true);
         Reset();
     }
+    public void UnSelect() => SetActive(false);
 }

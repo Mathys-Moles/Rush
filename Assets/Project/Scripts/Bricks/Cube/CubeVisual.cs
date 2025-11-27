@@ -103,7 +103,6 @@ public class CubeVisual : TickListener
         lCube.GetComponentInChildren<Renderer>().material.color = ColorTeam.GetTeamColor(pTeam);
         return lCube;
     }
-
     private void Win()
     {
         Finish(true);

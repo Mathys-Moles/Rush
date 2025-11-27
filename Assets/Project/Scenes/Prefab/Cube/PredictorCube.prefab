@@ -49,4 +49,4 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   _RayDistance: 1
-  _CollideRange: 0.14
+  _CollideRange: 0.1

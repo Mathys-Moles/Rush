@@ -7,11 +7,7 @@ public class Stopper : ActionTile
     private int _Count = 0;
     public override bool SetAction(CubePredictor pCube)
     {
-        if (pCube.transform == m_IgnoreCube)
-        {
-            return false;
-        }
-        
+        if (pCube.transform == m_IgnoreCube) return false;
         _Count++;
         if(_Count > _StopTime)
         {

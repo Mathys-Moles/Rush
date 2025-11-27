@@ -37,13 +37,14 @@ public class LevelManager : MonoBehaviour, ISelectable
         CubeVisual.OnFinish -= CubeFinishCounter;
         GameManager.OnReset -= OnReset;
         OnReset();
-
+        
         PathManager lPath = PathManager.GetInstance();
         lPath.ClearChild(lPath.cubeContainer, lPath.UiTileContainer, lPath.tileContainer);
     }
     public void OnReset()
     {
         foreach (Spawner lS in _Spawner) lS.Reset();
+        Debug.Log("reset");
     }
     public void OnHover()
     {

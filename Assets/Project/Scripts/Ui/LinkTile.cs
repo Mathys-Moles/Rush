@@ -10,7 +10,7 @@ public class LinkTile
     private const string _ARROW_PATH = "Arrow";
     private const string _CONVEYOR_PATH = "Conveyor";
     private const string _STOPPER_PATH = "Stopper";
-    private const string _TELEPORTER_PATH = "Teleporter";
+    private const string _TELEPORTER_PATH = "Teleport";
     private const string _TURNSTILE_PATH = "Turnstile";
     private static readonly string[] _PATHS = new string[5]
     {

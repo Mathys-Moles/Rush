@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4546949986435132772}
   - component: {fileID: 7288333315498443236}
   - component: {fileID: 5453342469092068833}
+  - component: {fileID: 4993776581984416229}
   m_Layer: 3
   m_Name: Cube
   m_TagString: ActionTile
@@ -123,6 +124,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animationType: 8
   source: {fileID: 0}
+--- !u!114 &4993776581984416229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3712996221893909534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21e8e81c54cb13b46a8b11116cfb84d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &5617427043576013773
 GameObject:
   m_ObjectHideFlags: 0
