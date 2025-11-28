@@ -867,6 +867,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 90852239}
+  - component: {fileID: 90852240}
   m_Layer: 0
   m_Name: In Titel
   m_TagString: Untagged
@@ -889,6 +890,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1778840356}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &90852240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 90852238}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d06e5a197925c204e8be24f35f79b76c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Influance: 5
+  _Ratio: 5
+  _DistanceMin: 0
 --- !u!1 &117181535
 GameObject:
   m_ObjectHideFlags: 0
@@ -6322,6 +6338,14 @@ PrefabInstance:
     - target: {fileID: 3493126450428432973, guid: 2a9ac3aa723008e4cb3d69f82e010f8b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Transform, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 3724816693594185457, guid: 2a9ac3aa723008e4cb3d69f82e010f8b, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 2.2999878
+      objectReference: {fileID: 0}
+    - target: {fileID: 3799709480648718276, guid: 2a9ac3aa723008e4cb3d69f82e010f8b, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 2.2999878
       objectReference: {fileID: 0}
     - target: {fileID: 5744473282048126816, guid: 2a9ac3aa723008e4cb3d69f82e010f8b, type: 3}
       propertyPath: m_Name

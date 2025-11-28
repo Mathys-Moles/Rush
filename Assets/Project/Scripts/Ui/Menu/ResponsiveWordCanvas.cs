@@ -6,7 +6,7 @@ public class ResponsiveWordCanvas : MonoBehaviour
     private RectTransform _RectTransform;
 
     private void Awake() => _RectTransform = GetComponent<RectTransform>();
-    private void Update() => _RectTransform.sizeDelta = new Vector2(Screen.width, Screen.height);
+    //private void Update() => _RectTransform.sizeDelta = new Vector2(Screen.width, Screen.height);
     void OnRectTransformDimensionsChange() => CheckSizeChange();
     private void CheckSizeChange()
     {

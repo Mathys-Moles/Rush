@@ -64,6 +64,7 @@ public class CubeVisual : TickListener
         if (pNextAnimation.anim == AnimationType.Lose)
         {
             Lose();
+            Debug.Log("animation");
             return true;
         }
         if (pNextAnimation.anim == AnimationType.Win && _AnimationIndex + 1 >= _Animations.Count - 1)

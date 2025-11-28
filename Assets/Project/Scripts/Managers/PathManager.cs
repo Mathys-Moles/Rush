@@ -36,6 +36,9 @@ public class PathManager : MonoBehaviour
 
     [SerializeField] public RectTransform UiTileContainer;
 
+    [SerializeField] public GameObject loseScreen;
+    [SerializeField] public GameObject winScreen;
+
     [SerializeField] private Dictionary<AnimationType, AnimationCube> _AnimationDico;
     private void Awake()
     {

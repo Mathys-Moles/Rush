@@ -22,6 +22,7 @@ public class CubePredictor : MonoBehaviour
 
     private Action DoAction;
     public static List<CubePredictor> cubes = new();
+
     private void Start()
     {
         SetLocalDirection(Vector3.zero);
@@ -32,6 +33,7 @@ public class CubePredictor : MonoBehaviour
     private void OnEnable()
     {
         cubes.Add(this);
+        TickManager.DoTick += OnTick;
     }
     private void OnDisable()
     {
@@ -55,7 +57,7 @@ public class CubePredictor : MonoBehaviour
         _VisualCube.SetConected(true);
         DoAction -= VisualLauncher;
     }
-    private void Update() => DoAction?.Invoke();
+    private void OnTick() => DoAction?.Invoke();
     private void SetBehavior()
     {
         if (!_Run) //See if Cube is in pause
@@ -127,6 +129,7 @@ public class CubePredictor : MonoBehaviour
             {
                 AddAnimation(AnimationType.Lose, AnimationType.Lose);
                 lC.AddAnimation(AnimationType.Lose, AnimationType.Lose);
+                Debug.Log("collide");
                 return true;
             }
         }
@@ -146,6 +149,7 @@ public class CubePredictor : MonoBehaviour
             }
         }
         AddAnimation(AnimationType.Lose, AnimationType.Lose, AnimationType.Lose);
+        Debug.Log("stok");
         Destroy(gameObject);
     }
 

@@ -44,6 +44,7 @@ public class CameraControler : MonoBehaviour
         _FromRotation = transform.rotation;
         _ToRotation = pTarget.rotation;
         _Action += OnTransition;
+        transform.SetParent(pTarget);
     }
     public void SetPosition(Vector3 pPosition,Quaternion pRotation, Action pFinish = null)
     {

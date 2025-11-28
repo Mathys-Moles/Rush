@@ -11,6 +11,8 @@ public class LevelManager : MonoBehaviour, ISelectable
     [SerializeField] private Spawner[] _Spawner;
     [SerializeField] public TileData[] levelResources;
     [SerializeField] private int _TotalCube;
+
+
     private int _CubeCount;
 
     [OnEditButton]
@@ -64,6 +66,6 @@ public class LevelManager : MonoBehaviour, ISelectable
         _CubeCount++;
         if (_CubeCount >= _TotalCube) Win();
     }
-    private void Win() => Debug.Log("Win");
-    private void Lose() => Debug.Log("Lose");
+    private void Win() => PathManager.GetInstance().winScreen.SetActive(true);
+    private void Lose() => PathManager.GetInstance().loseScreen.SetActive(true);
 }
