@@ -10,7 +10,7 @@ public class TickListener : MonoBehaviour
     {
         if (_AutoStart) ConnectToTick();
     }
-    public void SetActive(bool pState)
+    public void SetConected(bool pState)
     {
         if (pState) ConnectToTick();
         else DisconnectOfTick();

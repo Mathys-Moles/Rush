@@ -52,7 +52,7 @@ public class CubePredictor : MonoBehaviour
     {
         _Count++;
         if (_Count < _TickForActivetVisual) return;
-        _VisualCube.SetActive(true);
+        _VisualCube.SetConected(true);
         DoAction -= VisualLauncher;
     }
     private void Update() => DoAction?.Invoke();

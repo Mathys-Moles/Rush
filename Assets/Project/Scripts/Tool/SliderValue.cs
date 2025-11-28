@@ -4,12 +4,6 @@ using UnityEngine.UI;
 [RequireComponent (typeof(Slider))]
 public class SliderValue : MonoBehaviour
 {
-    private Slider _Slider;
     [SerializeField]private TickManager _TickManager;
-    private void Awake()
-    {
-        _Slider = GetComponent<Slider>();
-    }
-    public void OnChangeValue() => _TickManager.SetDurationTick(_Slider.value);
-   
+    private void Awake() => GetComponent<Slider>().onValueChanged.AddListener(_TickManager.SetDurationTick);
 }

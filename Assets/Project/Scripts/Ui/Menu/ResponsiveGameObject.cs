@@ -9,17 +9,17 @@ public class ResponsiveGameObject : MonoBehaviour
     private void OnEnable()
     {
         rend = GetComponent<Renderer>();
-        ResponsiveWordCanvas.OnChangeSize += Responsive;
+        ResponsiveWordCanvas.DoChangeSize += Responsive;
         baseSize = rend.bounds.size;
         Debug.Log("change");
     }
 
     private void OnDisable()
     {
-        ResponsiveWordCanvas.OnChangeSize -= Responsive;
+        ResponsiveWordCanvas.DoChangeSize -= Responsive;
     }
 
-    private void Responsive(Vector2 canvasSize,Vector2 p, Vector3 pCanvasCenter)
+    private void Responsive(Vector2 canvasSize, Vector3 pCanvasCenter)
     {
         Vector3 newScale = transform.localScale;
         newScale.x = canvasSize.x / baseSize.x;

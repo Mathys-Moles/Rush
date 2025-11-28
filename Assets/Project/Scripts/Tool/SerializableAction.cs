@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-[System.Serializable]
+[Serializable]
 public class SerializableAction<T , T1>
 {
     [SerializeField] private Component target;
@@ -20,10 +20,9 @@ public class SerializableAction<T , T1>
 
         if (method == null)
         {
-            Debug.Log("Method not found");
+            Debug.LogError(methodName +" Method not found");
             return null;
         }
-        Debug.Log("Method found");
         return (T t) => method.Invoke(target, new object[] { t , value });
     }
 }

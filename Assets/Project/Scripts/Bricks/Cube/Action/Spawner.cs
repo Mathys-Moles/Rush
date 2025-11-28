@@ -19,7 +19,7 @@ public class Spawner : TickListener
             CubePredictor.Create(transform.position + Vector3.up,transform.forward,_Team);
             if (_SpawnCount >= NSpawn)
             {
-               SetActive(false);
+               SetConected(false);
             }
         }
     }
@@ -27,12 +27,12 @@ public class Spawner : TickListener
     {
         _TickCount = 0;
         _SpawnCount = 0;
-        SetActive(true);
+        SetConected(true);
     }
     public void Select()
     {
-        SetActive(true);
+        SetConected(true);
         Reset();
     }
-    public void UnSelect() => SetActive(false);
+    public void UnSelect() => SetConected(false);
 }

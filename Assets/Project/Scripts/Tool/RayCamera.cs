@@ -8,5 +8,4 @@ public class RayCamera : MonoBehaviour
 
     private void Awake() => _Cam = GetComponent<Camera>();
     public bool GetRay(Vector3 pPosition , LayerMask pLayer , out RaycastHit pHit) => Physics.Raycast(_Cam.ScreenPointToRay(pPosition), out pHit, _DistanceToRay, pLayer);
-
 }

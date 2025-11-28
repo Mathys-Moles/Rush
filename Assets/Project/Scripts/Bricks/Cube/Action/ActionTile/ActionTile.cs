@@ -51,7 +51,7 @@ public abstract class ActionTile : MonoBehaviour
     private void OnDestroy()
     {
         if (source == null) return;
-        source.Count++;
+        source.Release();
         source.Click();
     }
 }

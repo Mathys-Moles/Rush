@@ -13,25 +13,15 @@ public class TileUi : MonoBehaviour
     public int Count
     {
         get { return _Count; }
-        set
+        private set
         {
             _Count = value;
             _CountUi.text = value.ToString();
         }
     }
-    private void Awake()
-    {
-        TileUiList.Add(this);
-    }
-    private void SetTexture(Material pMat) => _Image.material = pMat;
-    public TileUi SetTile(TileData lResource)
-    {
-        Count = lResource.count;
-        SetTexture(LinkTile.GetTexture(lResource.type));
-        _Image.rectTransform.eulerAngles = Vector3.forward * lResource.angle;
-        Resource = lResource;
-        return this;
-    }
+    private void Awake() => TileUiList.Add(this);
+    public void Release() => Count++;
+    public void Consume() => Count--;
     public void Click()
     {
         if (Count > 0) OnSelect?.Invoke(this);
@@ -41,14 +31,22 @@ public class TileUi : MonoBehaviour
         int lIndex = TileUiList.IndexOf(this);
         int lNextIndex = lIndex + 1;
         if (lNextIndex > TileUiList.Count - 1) lNextIndex = 0;
-        while(TileUiList[lNextIndex].Count < 1)
+        while (TileUiList[lNextIndex].Count < 1)
         {
-            if(lNextIndex == lIndex) return null;
+            if (lNextIndex == lIndex) return null;
             lNextIndex++;
-            if (lNextIndex > TileUiList.Count - 1) lNextIndex = 0;
+            lNextIndex = WrapIndex(lNextIndex, TileUiList.Count);
         }
         return TileUiList[lNextIndex];
     }
+    private int WrapIndex(int pIndex ,int pListCount) => (pIndex > pListCount - 1) ? 0 : pIndex;
+    public TileUi SetTile(TileData lResource)
+    {
+        Count = lResource.count;
+        _Image.material = LinkTile.GetTexture(lResource.type);
+        _Image.rectTransform.eulerAngles = Vector3.forward * lResource.angle;
+        Resource = lResource;
+        return this;
+    }
     public static TileUi Create(TileData pDate) => Instantiate(PathManager.GetInstance().tileUiPrefab, PathManager.GetInstance().UiTileContainer).SetTile(pDate);
-
 }

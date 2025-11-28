@@ -1,79 +1,42 @@
 using UnityEngine;
+[RequireComponent (typeof(RectTransform))]
 public class ResponsiveUI : MonoBehaviour
 {
-    [SerializeField] private float minWithContition;
-    private Vector2 initAnchorMin;
-    private Vector2 initAnchorMax;
-    private Vector2 initOffsetMax;
-    private Vector2 initOffsetMin;
+    [SerializeField] private float _MinWithContition;
+    private Vector2 _InitAnchorMin;
+    private Vector2 _InitAnchorMax;
+    private Vector2 _InitOffsetMax;
+    private Vector2 _InitOffsetMin;
 
     [SerializeField] private Vector2 newAnchorMin;
     [SerializeField] private Vector2 newAnchorMax;
     [SerializeField] private Vector2 newOffsetMax;
     [SerializeField] private Vector2 newOffsetMin;
 
-    private RectTransform rect;
-
+    private RectTransform _RectTransform;
+    private void Awake() => _RectTransform = GetComponent<RectTransform>();
     void OnEnable()
     {
-        rect = GetComponent<RectTransform>();
-        if (rect == null)
-        {
-            Debug.LogError($"ResponsiveUI requires a RectTransform on {gameObject.name}");
-            return;
-        }
-
-        // sauvegardes initiales
-        initAnchorMin = rect.anchorMin;
-        initAnchorMax = rect.anchorMax;
-        initOffsetMax = rect.offsetMax;
-        initOffsetMin = rect.offsetMin;
-
-        ResponsiveWordCanvas.OnChangeSizeWith += OnSizeWidthChanged;
+        _InitAnchorMin = _RectTransform.anchorMin;
+        _InitAnchorMax = _RectTransform.anchorMax;
+        _InitOffsetMax = _RectTransform.offsetMax;
+        _InitOffsetMin = _RectTransform.offsetMin;
+        ResponsiveWordCanvas.DoChangeSize += OnSizeChanged;
     }
 
-    void OnDisable()
-    {
-        ResponsiveWordCanvas.OnChangeSizeWith -= OnSizeWidthChanged;
-    }
-
-    private void OnSizeWidthChanged(float pWidth)
-    {
-        Debug.Log($"OnSizeWidthChanged: {pWidth} (threshold {minWithContition})  {(pWidth < minWithContition)}");
-        Responsive(pWidth < minWithContition);
-    }
-
+    void OnDisable() => ResponsiveWordCanvas.DoChangeSize -= OnSizeChanged;
+    private void OnSizeChanged(Vector2 pCanvasSize,Vector3 pCanvasPos) => Responsive(pCanvasSize.x < _MinWithContition);
     private void Responsive(bool pState)
     {
-        if (rect == null) return;
-
-        if (pState)
-            SetPosition(newAnchorMin, newAnchorMax, newOffsetMin, newOffsetMax);
-        else
-            SetPosition(initAnchorMin, initAnchorMax, initOffsetMin, initOffsetMax);
+        if (pState)SetPosition(newAnchorMin, newAnchorMax, newOffsetMin, newOffsetMax);
+        else SetPosition(_InitAnchorMin, _InitAnchorMax, _InitOffsetMin, _InitOffsetMax);
     }
-
-    // Note : on passe d'abord anchors (pour garder le référentiel), puis offsets
     private void SetPosition(Vector2 pAnchorMin, Vector2 pAnchorMax, Vector2 pOffsetMin, Vector2 pOffsetMax)
     {
-        // guards
-        if (rect == null) return;
+        _RectTransform.anchorMin = pAnchorMin;
+        _RectTransform.anchorMax = pAnchorMax;
 
-        rect.anchorMin = pAnchorMin;
-        rect.anchorMax = pAnchorMax;
-
-        // appliquer offsets après anchors
-        rect.offsetMin = pOffsetMin;
-        rect.offsetMax = pOffsetMax;
-
-        // utile pour forcer recalcul dans certains cas (layout groups)
-        // UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(rect);
-    }
-
-    // méthode publique de test (à appeler depuis l'inspecteur via un autre script ou bouton)
-    public void TestToggle()
-    {
-        Responsive(true);
-        Debug.Log("Responsive: applied small layout");
+        _RectTransform.offsetMin = pOffsetMin;
+        _RectTransform.offsetMax = pOffsetMax;
     }
 }

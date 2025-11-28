@@ -21,11 +21,15 @@ public class ColorSwitcher : MonoBehaviour , ISelectable
 
     public void OnHover()
     {
-        _Renderer.material.color = Color.red;
+        //_Renderer.material.color = Color.red;
     }
 
     public void UnHover()
     {
-        _Renderer.material.color = initColor;
+        //Renderer.material.color = initColor;
+    }
+    private void OnDestroy()
+    {
+        UnHover();
     }
 }

@@ -19,9 +19,9 @@ public class TilePlacer : MonoBehaviour
     }
     private void OnClick(RaycastHit pHit)
     {
-        if(_Tile == null) return;
-       ActionTile lTile = ActionTile.Create(_Tile.Resource, pHit.collider.transform.position, pHit.transform.rotation, _Tile);
-       _Tile.Count--;
+        if (_Tile == null) return;
+        ActionTile lTile = ActionTile.Create(_Tile.Resource, pHit.collider.transform.position, pHit.transform.rotation, _Tile);
+        _Tile.Consume();
         if (_Tile.Count == 0) _Tile = _Tile.GetNext();
     }
 }

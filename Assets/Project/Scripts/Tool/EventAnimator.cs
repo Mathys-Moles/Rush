@@ -21,7 +21,6 @@ public class EventAnimator : MonoBehaviour
         _Index = 0;
         _ElapsedTime = 0;
         _Coroutine = StartCoroutine(OnAnimation());
-        Debug.Log("pess");
     }
     private IEnumerator OnAnimation()
     {
