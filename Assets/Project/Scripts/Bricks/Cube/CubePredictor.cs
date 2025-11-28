@@ -129,7 +129,6 @@ public class CubePredictor : MonoBehaviour
             {
                 AddAnimation(AnimationType.Lose, AnimationType.Lose);
                 lC.AddAnimation(AnimationType.Lose, AnimationType.Lose);
-                Debug.Log("collide");
                 return true;
             }
         }
@@ -149,7 +148,6 @@ public class CubePredictor : MonoBehaviour
             }
         }
         AddAnimation(AnimationType.Lose, AnimationType.Lose, AnimationType.Lose);
-        Debug.Log("stok");
         Destroy(gameObject);
     }
 
