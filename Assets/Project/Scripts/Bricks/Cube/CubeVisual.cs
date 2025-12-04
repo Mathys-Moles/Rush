@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEditor.TerrainTools;
 using UnityEngine;
 public enum AnimationType {/*classic*/ None, Walk, Collide, Fall, Win, Lose,/*interaction*/ Teleport, Arrow, Conveyor, Spawn, Stopper, Taregt, TurnStile }
 
@@ -9,6 +11,7 @@ public class CubeVisual : TickListener
     {
         public AnimationType anim;
         public Vector3 position;
+        public ActionTile animationTile;
     }
     //PARAMETER
     [SerializeField] public float cubeSize = 1;
@@ -21,9 +24,11 @@ public class CubeVisual : TickListener
     public Quaternion FromRotation { get; private set; }
     public Quaternion ToRotation { get; private set; }
     //REFERENCE
+    [SerializeField]private int _MaterialIndex;
+    [SerializeField] private Material _TheamMaterial;
     private PathManager _PathManager;
     //ANIMATION
-    private List<AnimationLink> _Animations = new List<AnimationLink>() { new AnimationLink { anim = AnimationType.None, position = Vector3.zero } };
+    private List<AnimationLink> _Animations = new List<AnimationLink>() { new AnimationLink { anim = AnimationType.None, position = Vector3.zero, animationTile = null } };
     private AnimationCube _CurrentAnimation;
     private int _AnimationIndex = 0;
     private int _AnimationCount = 0;
@@ -43,7 +48,8 @@ public class CubeVisual : TickListener
     {
         _AnimationIndex++;
         AnimationLink lNext = _Animations[_AnimationIndex + 1];
-        if(GetFinsh(lNext)) return;
+        lNext.animationTile?.AnimationPlay();
+        if (GetFinsh(lNext)) return;
 
         if (_CurrentAnimation == null || !_CurrentAnimation.SetAction(lNext.anim, ref _AnimationCount, ref _AnimationProcess)) 
             SetAnimation(lNext.anim);
@@ -64,7 +70,6 @@ public class CubeVisual : TickListener
         if (pNextAnimation.anim == AnimationType.Lose)
         {
             Lose();
-            Debug.Log("animation");
             return true;
         }
         if (pNextAnimation.anim == AnimationType.Win && _AnimationIndex + 1 >= _Animations.Count - 1)
@@ -74,7 +79,7 @@ public class CubeVisual : TickListener
         }
         return false;
     }
-    public void AddAnimation(AnimationType pAnimation, Vector3 pDirection) => _Animations.Add(new AnimationLink { anim = pAnimation, position = pDirection });
+    public void AddAnimation(AnimationType pAnimation, Vector3 pDirection,ActionTile pActionTile = null) => _Animations.Add(new AnimationLink { anim = pAnimation, position = pDirection, animationTile = pActionTile });
     public void ChangeLast(params AnimationType[] pAnimation)
     {
         for (int i = 1; i < pAnimation.Length + 1; i++)
@@ -101,7 +106,11 @@ public class CubeVisual : TickListener
         }
         CubeVisual lCube = Instantiate(pPrefab, PathManager.GetInstance().cubeContainer);
         lCube.transform.position = pPos;
-        lCube.GetComponentInChildren<Renderer>().material.color = ColorTeam.GetTeamColor(pTeam);
+        Renderer lRend = lCube.GetComponentInChildren<Renderer>();
+        Material[] mats = lRend.materials;
+        mats[lCube._MaterialIndex] = new Material(mats[lCube._MaterialIndex]);
+        lRend.materials = mats;
+        mats[lCube._MaterialIndex].color = ColorTeam.GetTeamColor(pTeam);
         return lCube;
     }
     private void Win()

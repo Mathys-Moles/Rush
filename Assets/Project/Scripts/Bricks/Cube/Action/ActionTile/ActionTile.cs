@@ -4,6 +4,7 @@ using UnityEngine;
 public abstract class ActionTile : MonoBehaviour
 {
     [SerializeField] public AnimationType animationType = AnimationType.None;
+    [SerializeField] protected AnimationSpeedTime _Animation;
     public TileUi source;
     protected Transform m_IgnoreCube { get; private set; }
     private Action _Action;
@@ -53,5 +54,11 @@ public abstract class ActionTile : MonoBehaviour
         if (source == null) return;
         source.Release();
         source.Click();
+    }
+
+    [OnEditButton]
+    public virtual void AnimationPlay()
+    {
+        _Animation?.Play(TickManager.DurationTicks);
     }
 }

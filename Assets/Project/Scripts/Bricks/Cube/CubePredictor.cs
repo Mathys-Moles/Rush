@@ -86,7 +86,7 @@ public class CubePredictor : MonoBehaviour
         else
         {
             SetLocalDirection(Vector3.down);
-            AddAnimation(AnimationType.Fall, AnimationType.Fall, AnimationType.Fall);
+            AddAnimation(AnimationType.Fall, null, AnimationType.Fall, AnimationType.Fall);
         }
 
         CheakCollide();
@@ -97,7 +97,9 @@ public class CubePredictor : MonoBehaviour
         {
             if (!lActionTile.SetAction(this)) return false;
             PositionCalcul();
-            AddAnimation(lActionTile.animationType);
+            if(lActionTile.animationType == AnimationType.Teleport)
+                AddAnimation(AnimationType.Teleport, lActionTile, AnimationType.Teleport);
+            else AddAnimation(lActionTile.animationType, lActionTile);
             return true;
         }
         return false;
@@ -127,8 +129,8 @@ public class CubePredictor : MonoBehaviour
             float lDistance = (lC.transform.position - transform.position).magnitude;
             if (lDistance <= _CollideRange)
             {
-                AddAnimation(AnimationType.Lose, AnimationType.Lose);
-                lC.AddAnimation(AnimationType.Lose, AnimationType.Lose);
+                AddAnimation(AnimationType.Lose, null, AnimationType.Lose);
+                lC.AddAnimation(AnimationType.Lose, null, AnimationType.Lose);
                 return true;
             }
         }
@@ -147,20 +149,20 @@ public class CubePredictor : MonoBehaviour
                 return;
             }
         }
-        AddAnimation(AnimationType.Lose, AnimationType.Lose, AnimationType.Lose);
+        AddAnimation(AnimationType.Lose , null, AnimationType.Lose, AnimationType.Lose);
         Destroy(gameObject);
     }
 
-    public void AddAnimation(AnimationType pType)
+    public void AddAnimation(AnimationType pType , ActionTile pAction = null)
     {
         if (_VisualCube == null) return;
-        _VisualCube.AddAnimation(pType, _ToPosition);
+        _VisualCube.AddAnimation(pType, _ToPosition, pAction);
     }
-    public void AddAnimation(AnimationType pNewType, params AnimationType[] pLastType)
+    public void AddAnimation(AnimationType pNewType, ActionTile pAction, params AnimationType[] pLastType)
     {
         if(_VisualCube == null) return;
         _VisualCube.ChangeLast(pLastType);
-        _VisualCube.AddAnimation(pNewType, _ToPosition);
+        _VisualCube.AddAnimation(pNewType, _ToPosition , pAction);
     }
     public static CubePredictor Create(Vector3 pPos, Vector3 pDir, Team pTeam, CubePredictor pPrefab = null)
     {

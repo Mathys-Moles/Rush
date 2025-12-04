@@ -1,5 +1,6 @@
 using NUnit.Framework.Internal;
 using System;
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -15,6 +16,10 @@ public class AnimationRotation : AnimationCube
         public AnimationCurve rotationCurve = AnimationCurve.Linear(0f, 0f, 1f, 1f);
         public AnimationCurve positionCurve = AnimationCurve.Linear(0f, 0f, 1f, 1f);
         public AnimationCurve scaleCurve = AnimationCurve.Linear(0f, 0f, 1f, 0f);
+        public AnimationCurve globalScaleCurve = AnimationCurve.Linear(0f, 0f, 1f, 0f);
+
+        public AnimationCurve offsetCurve = AnimationCurve.Linear(0f, 0f, 1f, 0f);
+        public AnimationCurve yPos = AnimationCurve.Linear(0f, 0f, 1f, 0f);
     }
 
     [SerializeField] private Curves _BeforeCurve = new();
@@ -79,11 +84,19 @@ public class AnimationRotation : AnimationCube
         );
         Vector3 lBest = GetHighestDirection(pCube.transform);
 
-        pCube.transform.localScale = Vector3.one + new Vector3(lBest.x, lBest.y, -lBest.z) * pCurve.scaleCurve.Evaluate(pTime);
+        float amount = -pCurve.scaleCurve.Evaluate(pTime); // combien tu veux écraser
+        Vector3 lScale = Vector3.one;
 
+        // Créer un vecteur de projection pour chaque axe local
+        lScale.x *= 1f - Mathf.Abs(Vector3.Dot(pCube.transform.right, lBest)) * amount;
+        lScale.y *= 1f - Mathf.Abs(Vector3.Dot(pCube.transform.up, lBest)) * amount;
+        lScale.z *= 1f - Mathf.Abs(Vector3.Dot(pCube.transform.forward, lBest)) * amount;
+        lScale += Vector3.one * pCurve.globalScaleCurve.Evaluate(pTime);
+        pCube.transform.localScale = lScale;
         pCube.transform.position =
             Vector3.LerpUnclamped(pCube.FromPosition, pCube.ToPosition, pCurve.positionCurve.Evaluate(pTime))
-            + Vector3.up * ((Mathf.Sqrt(2) * pCube.cubeSize - 1f) / 2f) * t
+            + Vector3.up * ((Mathf.Sqrt(2) * pCube.cubeSize - 1f) / 2f) * t * pCurve.offsetCurve.Evaluate(pTime)
+            + Vector3.up * pCurve.yPos.Evaluate(pTime)
             + Vector3.up * pCurve.scaleCurve.Evaluate(pTime) * pCube.cubeScaleOffset;
     }
 

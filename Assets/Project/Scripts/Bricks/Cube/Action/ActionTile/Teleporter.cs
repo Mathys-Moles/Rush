@@ -23,4 +23,9 @@ public class Teleporter : ActionTile
         teleportDestination = FindFirstObjectByType<Teleporter>();
         return teleportDestination != null;
     }
+    [OnEditButton]
+    public  void AnimationFinish()
+    {
+        _Animation?.Play(TickManager.DurationTicks,1);
+    }
 }

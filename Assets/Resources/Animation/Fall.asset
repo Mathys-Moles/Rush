@@ -52,14 +52,14 @@ MonoBehaviour:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0.09789146
-        value: -0.012484927
-        inSlope: -3.6843927
-        outSlope: -3.6843927
+        time: 0.094454415
+        value: -0.0070222802
+        inSlope: 0.0019060798
+        outSlope: 0.0019060798
         tangentMode: 0
         weightedMode: 0
         inWeight: 0
-        outWeight: 0.12097113
+        outWeight: 0.2328672
       - serializedVersion: 3
         time: 0.53513277
         value: 0.50224483
@@ -123,6 +123,30 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+    offsetCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 34
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
   _StartCurve:
     active: 1
     rotationCurve:
@@ -153,7 +177,7 @@ MonoBehaviour:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0.0033340454
+        time: 0
         value: 0
         inSlope: 0.19755776
         outSlope: 0.19755776
@@ -162,8 +186,8 @@ MonoBehaviour:
         inWeight: 0
         outWeight: 0.21333335
       - serializedVersion: 3
-        time: 0.9966736
-        value: 0.8
+        time: 1
+        value: 0.78934175
         inSlope: 2.8840191
         outSlope: 2.8840191
         tangentMode: 0
@@ -197,9 +221,7 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-  _OnCurve:
-    active: 1
-    rotationCurve:
+    offsetCurve:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
@@ -207,18 +229,44 @@ MonoBehaviour:
         value: 0
         inSlope: 0
         outSlope: 0
-        tangentMode: 34
+        tangentMode: 0
         weightedMode: 0
         inWeight: 0
-        outWeight: 0.33333334
+        outWeight: 0
       - serializedVersion: 3
-        time: 0.50665283
+        time: 1
         value: 0
         inSlope: 0
         outSlope: 0
-        tangentMode: 34
+        tangentMode: 0
         weightedMode: 0
-        inWeight: 0.33333334
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  _OnCurve:
+    active: 1
+    rotationCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: -0.00018310547
+        inSlope: 1.2286761
+        outSlope: 1.2286761
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.04
+      - serializedVersion: 3
+        time: 0.19715515
+        value: 0.044154342
+        inSlope: -1.4627235
+        outSlope: -1.4627235
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.039753396
         outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
@@ -227,27 +275,51 @@ MonoBehaviour:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 1.9699811
-        outSlope: 1.9699811
-        tangentMode: 34
+        time: 0.08519715
+        value: -0.0019100737
+        inSlope: -0.013808819
+        outSlope: -0.013808819
+        tangentMode: 0
         weightedMode: 0
         inWeight: 0
-        outWeight: 0.33333334
+        outWeight: 1
       - serializedVersion: 3
-        time: 0.50665283
-        value: 0.99809647
-        inSlope: 1.9699811
-        outSlope: 1.9699811
-        tangentMode: 34
+        time: 0.25057983
+        value: 1.0018959
+        inSlope: 12.626316
+        outSlope: 12.626316
+        tangentMode: 0
         weightedMode: 0
-        inWeight: 0.33333334
+        inWeight: 0.12786451
         outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
     scaleCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0.21628149
+        value: -0.0035239044
+        inSlope: -4.3444996
+        outSlope: -4.3444996
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.03999997
+      - serializedVersion: 3
+        time: 0.5736194
+        value: -0.004096109
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    offsetCurve:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
@@ -341,6 +413,30 @@ MonoBehaviour:
         tangentMode: 0
         weightedMode: 0
         inWeight: 0.20396459
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    offsetCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
         outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd48599b97f93f449be8c8b8e1db4c6, type: 3}
   m_Name: Conveyor
   m_EditorClassIdentifier: 
-  type: 7
+  type: 8
   _BeforeCurve:
     active: 1
     rotationCurve:
