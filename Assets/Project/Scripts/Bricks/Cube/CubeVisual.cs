@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -43,6 +44,13 @@ public class CubeVisual : TickListener
         _PathManager = PathManager.GetInstance();
     }
     protected override void OnTick() => AnimationSelect();
+    private void Start()
+    {
+        transform.position += Vector3.up * 10f;
+        transform.DOMove(transform.position - Vector3.up * 10.4f, 0.15f);
+        transform.DOScaleY(0.4f, 0.2f);
+
+    }
     protected override void OnTickRatio(float pTime) => _AnimationProcess?.Invoke(this, pTime);
     private void AnimationSelect()
     {

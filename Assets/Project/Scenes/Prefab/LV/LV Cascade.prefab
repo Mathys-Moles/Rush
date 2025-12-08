@@ -985,9 +985,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de61dd7b5d5e87440a8955fc1640efe7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  animationType: 0
+  animationType: 4
+  _Animation: {fileID: 0}
   source: {fileID: 0}
-  _Team: 0
+  _Team: 1
 --- !u!1 &1284756278118260923
 GameObject:
   m_ObjectHideFlags: 0
@@ -1106,9 +1107,10 @@ GameObject:
   m_Component:
   - component: {fileID: 3353760796351744355}
   - component: {fileID: 8450182235342726887}
-  m_Layer: 0
+  - component: {fileID: 921514718474614069}
+  m_Layer: 6
   m_Name: LV Cascade
-  m_TagString: ActionTile
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1217,7 +1219,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 882cb86ef6cd89c4d800c4faaa91f768, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _Spawner: []
+  _Spawner:
+  - {fileID: 8978901439322249500}
   levelResources:
   - type: 0
     angle: 0
@@ -1228,7 +1231,28 @@ MonoBehaviour:
   - type: 1
     angle: 180
     count: 3
-  _TotalCube: 0
+  _TotalCube: 1
+--- !u!65 &921514718474614069
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1624412415796126148}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 20, y: 1, z: 20}
+  m_Center: {x: 1.53, y: 8.51, z: -6.02}
 --- !u!1 &1657560583866319870
 GameObject:
   m_ObjectHideFlags: 0
@@ -2536,9 +2560,9 @@ GameObject:
   - component: {fileID: 3045366020042532091}
   - component: {fileID: 7838943906125974454}
   - component: {fileID: 4042413057770233788}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: GameObject
-  m_TagString: Untagged
+  m_TagString: ActionTile
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2592,6 +2616,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animationType: 5
+  _Animation: {fileID: 0}
   source: {fileID: 0}
 --- !u!1 &2926318034210114095
 GameObject:
@@ -2729,8 +2754,8 @@ Transform:
   m_GameObject: {fileID: 3096665739107879952}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.9299998, y: 0.62000006, z: 1.5100002}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -0.9299998, y: 0.62000006, z: 1.5030031}
+  m_LocalScale: {x: 1, y: 1, z: 1.0139875}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3353760796351744355}
@@ -5969,7 +5994,7 @@ Transform:
   m_GameObject: {fileID: 6370750631494547576}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.9299998, y: 0.62000006, z: -0.48999977}
+  m_LocalPosition: {x: -2.9340014, y: 0.62000006, z: -0.48999977}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6170,10 +6195,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b49df50675b2b74bb482ec49204a0f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _AutoStart: 1
+  _AutoStart: 0
   _NTickFirstSpawn: 1
   _NTickBetweenSpawn: 1
-  NSpawn: 0
+  NSpawn: 1
   _Team: 1
 --- !u!1 &6564606235791933957
 GameObject:
@@ -6311,7 +6336,7 @@ Transform:
   m_GameObject: {fileID: 6842392573113746585}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.9299998, y: 0.62000006, z: -1.4899998}
+  m_LocalPosition: {x: -2.9340014, y: 0.62000006, z: -1.4899998}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8019,10 +8044,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3353760796351744355}
     m_Modifications:
+    - target: {fileID: 4563327944114048123, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 7c8746a22ce1d2649b2dc593444f67d9, type: 2}
+    - target: {fileID: 4563327944114048123, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[2]'
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 4563327944114048123, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[3]'
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 5617427043576013773, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
       propertyPath: m_Name
       value: Teleporter (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 8079079431235270923, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
+      propertyPath: teleportDestination
+      value: 
+      objectReference: {fileID: 2902041919992464556}
     - target: {fileID: 8079079431235270923, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
       propertyPath: teleporterDestination
       value: 
@@ -8085,14 +8126,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3353760796351744355}
     m_Modifications:
+    - target: {fileID: 4563327944114048123, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 855d1e6dfd083f6409e9fb51c4518e69, type: 2}
+    - target: {fileID: 4563327944114048123, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[2]'
+      value: -50
+      objectReference: {fileID: 0}
+    - target: {fileID: 4563327944114048123, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[3]'
+      value: -50
+      objectReference: {fileID: 0}
     - target: {fileID: 5617427043576013773, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
       propertyPath: m_Name
       value: Teleporter
       objectReference: {fileID: 0}
     - target: {fileID: 8079079431235270923, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
+      propertyPath: teleportDestination
+      value: 
+      objectReference: {fileID: 1638862411761514999}
+    - target: {fileID: 8079079431235270923, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
       propertyPath: teleporterDestination
       value: 
       objectReference: {fileID: 1638862411761514999}
+    - target: {fileID: 8274091286530487170, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -3.13
+      objectReference: {fileID: 0}
     - target: {fileID: 8726812211752194045, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.9299998
@@ -8151,6 +8212,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3353760796351744355}
     m_Modifications:
+    - target: {fileID: 4563327944114048123, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 7c8746a22ce1d2649b2dc593444f67d9, type: 2}
+    - target: {fileID: 4563327944114048123, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[2]'
+      value: -50
+      objectReference: {fileID: 0}
+    - target: {fileID: 4563327944114048123, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[3]'
+      value: -50
+      objectReference: {fileID: 0}
     - target: {fileID: 5617427043576013773, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
       propertyPath: m_Name
       value: Teleporter (3)
@@ -8224,6 +8297,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3353760796351744355}
     m_Modifications:
+    - target: {fileID: 164615146584670341, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.004
+      objectReference: {fileID: 0}
+    - target: {fileID: 4563327944114048123, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 855d1e6dfd083f6409e9fb51c4518e69, type: 2}
+    - target: {fileID: 4563327944114048123, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[2]'
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 4563327944114048123, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[3]'
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 5617427043576013773, guid: f10dffd8882a95b4489975ca637618a3, type: 3}
       propertyPath: m_Name
       value: Teleporter (1)
