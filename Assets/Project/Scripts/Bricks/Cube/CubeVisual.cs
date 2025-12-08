@@ -1,8 +1,6 @@
 using DG.Tweening;
 using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor.TerrainTools;
 using UnityEngine;
 public enum AnimationType {/*classic*/ None, Walk, Collide, Fall, Win, Lose,/*interaction*/ Teleport, Arrow, Conveyor, Spawn, Stopper, Taregt, TurnStile }
 

@@ -29,7 +29,7 @@ public class LevelManager : MonoBehaviour, ISelectable
     {
         CubeVisual.OnFinish += CubeFinishCounter;
         GameManager.OnReset += OnReset;
-
+        GameManager.OnExit += UnSelect;
         foreach (Spawner lS in _Spawner) lS.Select();
         foreach (TileData lResours in levelResources) TileUi.Create(lResours);
     }
@@ -38,16 +38,21 @@ public class LevelManager : MonoBehaviour, ISelectable
     {
         CubeVisual.OnFinish -= CubeFinishCounter;
         GameManager.OnReset -= OnReset;
+        GameManager.OnExit -= UnSelect;
         OnReset();
-        
+        foreach (Spawner lS in _Spawner) lS.UnSelect();
+
+
         PathManager lPath = PathManager.GetInstance();
         lPath.ClearChild(lPath.cubeContainer, lPath.UiTileContainer, lPath.tileContainer);
     }
     public void OnReset()
     {
+        
         foreach (Spawner lS in _Spawner) lS.Reset();
         Debug.Log("reset");
     }
+  
     public void OnHover()
     {
     }
