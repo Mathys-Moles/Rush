@@ -7,6 +7,7 @@ public class CubePredictor : MonoBehaviour
     //REF
     [SerializeField] private int _TickForActivetVisual;
     [SerializeField] private LayerMask _GroundTag;
+
     public Team Team { get; private set; } = Team.blue;
     public CubeVisual _VisualCube;
 

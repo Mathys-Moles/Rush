@@ -88164,7 +88164,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1077067586
 Transform:
   m_ObjectHideFlags: 0
@@ -185771,6 +185771,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 826387683}
+    - target: {fileID: 1812246956638826855, guid: 70bf302536eb1aa4b84f72a8d238e660, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -52.999878
+      objectReference: {fileID: 0}
     - target: {fileID: 1977510997830752927, guid: 70bf302536eb1aa4b84f72a8d238e660, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -185899,6 +185903,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 319134085}
+    - target: {fileID: 4015232812426450690, guid: 70bf302536eb1aa4b84f72a8d238e660, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4058031371840456457, guid: 70bf302536eb1aa4b84f72a8d238e660, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -186353,11 +186361,11 @@ PrefabInstance:
       objectReference: {fileID: 793256426}
     - target: {fileID: 6725497961951918897, guid: 70bf302536eb1aa4b84f72a8d238e660, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 3088
+      value: 1996
       objectReference: {fileID: 0}
     - target: {fileID: 6725497961951918897, guid: 70bf302536eb1aa4b84f72a8d238e660, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 1440
+      value: 1058
       objectReference: {fileID: 0}
     - target: {fileID: 6803540542126902940, guid: 70bf302536eb1aa4b84f72a8d238e660, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'

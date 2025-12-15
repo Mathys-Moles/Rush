@@ -15,6 +15,8 @@ public class CubeVisual : TickListener
     //PARAMETER
     [SerializeField] public float cubeSize = 1;
     [SerializeField] public float cubeScaleOffset = 0.42f;
+    [SerializeField] public AudioSource Boom;
+
     //POSITION
     public Vector3 FromPosition { get; private set; }
     public Vector3 ToPosition { get; protected set; }
@@ -55,6 +57,7 @@ public class CubeVisual : TickListener
         _AnimationIndex++;
         AnimationLink lNext = _Animations[_AnimationIndex + 1];
         lNext.animationTile?.AnimationPlay();
+        Boom?.Play();
         if (GetFinsh(lNext)) return;
 
         if (_CurrentAnimation == null || !_CurrentAnimation.SetAction(lNext.anim, ref _AnimationCount, ref _AnimationProcess)) 
