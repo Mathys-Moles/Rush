@@ -553,6 +553,10 @@ MonoBehaviour:
   _XMin: 0.52
   _ZMax: 0.62
   _ZMin: 0.62
+  _MaxRotation: 3914.5
   _MaxSpeed: 0.52
   _MinSpeed: -0.64
+  _MaxRotationSpeed: 10
+  _MinRotationSpeed: -10
   _SpeedChange: 0.08
+  _SpeedRotationChange: 0.06

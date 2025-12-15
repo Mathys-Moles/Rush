@@ -4,7 +4,7 @@ using UnityEngine;
 public abstract class ActionTile : MonoBehaviour
 {
     [SerializeField] public AnimationType animationType = AnimationType.None;
-    [SerializeField] protected AnimationSpeedTime _Animation;
+    [SerializeField] public AnimationSpeedTime _Animation;
     public TileUi source;
     protected Transform m_IgnoreCube { get; private set; }
     private Action _Action;

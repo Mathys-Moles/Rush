@@ -44,9 +44,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d20c11ee96430d4498aeffda9fe3b91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _TickForActivetVisual: 2
+  _TickForActivetVisual: 3
   _GroundTag:
     serializedVersion: 2
     m_Bits: 8
+  _VisualCube: {fileID: 0}
   _RayDistance: 1
   _CollideRange: 0

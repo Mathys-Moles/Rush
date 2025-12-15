@@ -1,6 +1,8 @@
 using UnityEngine;
 public class Spawner : TickListener
 {
+    [SerializeField] private RotationFolow _FlolowLight;
+
     [SerializeField] private int _NTickFirstSpawn;
     [SerializeField] private int _NTickBetweenSpawn;
     [SerializeField] public int NSpawn;
@@ -16,10 +18,15 @@ public class Spawner : TickListener
         if ((_TickCount - _NTickFirstSpawn) % _NTickBetweenSpawn == 0)
         {
             _SpawnCount++;
-            CubePredictor.Create(transform.position + Vector3.up,transform.forward,_Team);
+
+            CubePredictor lC = CubePredictor.Create(transform.position + Vector3.up, transform.forward, _Team);
+            if (_FlolowLight != null)
+            {
+                _FlolowLight.target = lC._VisualCube.transform;
+            }
             if (_SpawnCount >= NSpawn)
             {
-               SetConected(false);
+                SetConected(false);
             }
         }
     }

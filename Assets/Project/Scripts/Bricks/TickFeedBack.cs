@@ -1,6 +1,6 @@
 
 using UnityEngine;
-public class TickFeedBack : TickListener
+public class TickFeedBack : TickListener 
 {
     [SerializeField] private float _ScaleFeedBack;
     [SerializeField] private AnimationCurve _Curve;

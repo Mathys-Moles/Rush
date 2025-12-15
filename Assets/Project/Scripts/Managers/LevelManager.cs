@@ -41,7 +41,7 @@ public class LevelManager : MonoBehaviour, ISelectable
         GameManager.OnExit -= UnSelect;
         OnReset();
         foreach (Spawner lS in _Spawner) lS.UnSelect();
-
+        _CubeCount = 0;
 
         PathManager lPath = PathManager.GetInstance();
         lPath.ClearChild(lPath.cubeContainer, lPath.UiTileContainer, lPath.tileContainer);
@@ -50,7 +50,7 @@ public class LevelManager : MonoBehaviour, ISelectable
     {
         
         foreach (Spawner lS in _Spawner) lS.Reset();
-        Debug.Log("reset");
+        _CubeCount = 0;
     }
   
     public void OnHover()
